@@ -1,0 +1,5273 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CHARGE GAP API",
+    "version": "1.0.0",
+    "description": "저장된 CSV와 고정 PNG 조회. 등록 2026-09(16개 지역) / 충전기 2026-10-15 / 기존 등록 PNG는 2025-12 기록."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000"
+    }
+  ],
+  "paths": {
+    "/api/overview": {
+      "get": {
+        "operationId": "overview",
+        "summary": "전국 기준 총수와 필터 일치 수. ev_region_code와 충전기 region_code는 독립 범위입니다.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ev_region_code",
+            "in": "query",
+            "required": false,
+            "description": "2026-09 등록자료의 16개 지역 코드, 전남광주=12. 과거 29/46은 허용하지 않습니다.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "51",
+                "43",
+                "44",
+                "52",
+                "47",
+                "48",
+                "50"
+              ]
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                },
+                "example": {
+                  "data": {
+                    "chargers": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "ev_registration": {
+                      "ev_registration_count": 1191873,
+                      "reference_month": "2026-09",
+                      "region_count": 16
+                    },
+                    "national_snapshot_totals": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "ev_registration_count": 1191873,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    }
+                  },
+                  "meta": {
+                    "api_version": "1.0",
+                    "filter_options": {
+                      "charger_regions": [
+                        {
+                          "code": "11",
+                          "name": "서울"
+                        },
+                        {
+                          "code": "12",
+                          "name": "전남광주통합특별시"
+                        },
+                        {
+                          "code": "26",
+                          "name": "부산"
+                        },
+                        {
+                          "code": "27",
+                          "name": "대구"
+                        },
+                        {
+                          "code": "28",
+                          "name": "인천"
+                        },
+                        {
+                          "code": "30",
+                          "name": "대전"
+                        },
+                        {
+                          "code": "31",
+                          "name": "울산"
+                        },
+                        {
+                          "code": "36",
+                          "name": "세종"
+                        },
+                        {
+                          "code": "41",
+                          "name": "경기"
+                        },
+                        {
+                          "code": "43",
+                          "name": "충북"
+                        },
+                        {
+                          "code": "44",
+                          "name": "충남"
+                        },
+                        {
+                          "code": "47",
+                          "name": "경북"
+                        },
+                        {
+                          "code": "48",
+                          "name": "경남"
+                        },
+                        {
+                          "code": "50",
+                          "name": "제주"
+                        },
+                        {
+                          "code": "51",
+                          "name": "강원"
+                        },
+                        {
+                          "code": "52",
+                          "name": "전북"
+                        }
+                      ],
+                      "charger_types": [
+                        {
+                          "code": "01",
+                          "name": "DC차데모",
+                          "observed_charger_count": 40
+                        },
+                        {
+                          "code": "02",
+                          "name": "AC완속",
+                          "observed_charger_count": 469049
+                        },
+                        {
+                          "code": "03",
+                          "name": "DC차데모+AC3상",
+                          "observed_charger_count": 3
+                        },
+                        {
+                          "code": "04",
+                          "name": "DC콤보",
+                          "observed_charger_count": 43676
+                        },
+                        {
+                          "code": "05",
+                          "name": "DC차데모+DC콤보",
+                          "observed_charger_count": 1476
+                        },
+                        {
+                          "code": "06",
+                          "name": "DC차데모+AC3상+DC콤보",
+                          "observed_charger_count": 6449
+                        },
+                        {
+                          "code": "07",
+                          "name": "AC3상",
+                          "observed_charger_count": 287
+                        },
+                        {
+                          "code": "08",
+                          "name": "DC콤보(완속)",
+                          "observed_charger_count": 600
+                        },
+                        {
+                          "code": "09",
+                          "name": "NACS",
+                          "observed_charger_count": 0
+                        },
+                        {
+                          "code": "10",
+                          "name": "DC콤보+NACS",
+                          "observed_charger_count": 266
+                        },
+                        {
+                          "code": "11",
+                          "name": "DC콤보2(버스전용)",
+                          "observed_charger_count": 5587
+                        }
+                      ],
+                      "deletion": [
+                        "all",
+                        "not_deleted",
+                        "deleted"
+                      ],
+                      "ev_regions": [
+                        {
+                          "code": "11",
+                          "name": "서울"
+                        },
+                        {
+                          "code": "12",
+                          "name": "전남광주통합특별시"
+                        },
+                        {
+                          "code": "26",
+                          "name": "부산"
+                        },
+                        {
+                          "code": "27",
+                          "name": "대구"
+                        },
+                        {
+                          "code": "28",
+                          "name": "인천"
+                        },
+                        {
+                          "code": "30",
+                          "name": "대전"
+                        },
+                        {
+                          "code": "31",
+                          "name": "울산"
+                        },
+                        {
+                          "code": "36",
+                          "name": "세종"
+                        },
+                        {
+                          "code": "41",
+                          "name": "경기"
+                        },
+                        {
+                          "code": "51",
+                          "name": "강원"
+                        },
+                        {
+                          "code": "43",
+                          "name": "충북"
+                        },
+                        {
+                          "code": "44",
+                          "name": "충남"
+                        },
+                        {
+                          "code": "52",
+                          "name": "전북"
+                        },
+                        {
+                          "code": "47",
+                          "name": "경북"
+                        },
+                        {
+                          "code": "48",
+                          "name": "경남"
+                        },
+                        {
+                          "code": "50",
+                          "name": "제주"
+                        }
+                      ]
+                    },
+                    "filter_scopes": {
+                      "charger_type": "chargers_only",
+                      "deletion": "chargers_only",
+                      "ev_region_code": "ev_registration_only",
+                      "operator_id": "chargers_only",
+                      "region_code": "chargers_only"
+                    },
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "all",
+                      "ev_region_code": null,
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      },
+                      "ev_registration": {
+                        "author": "국토교통부",
+                        "dataset": "「2026년 09월 자동차 등록자료 통계」 10.연료별_등록현황 (자동차등록현황보고)",
+                        "file": "ev_registration_by_region_2026_09.csv",
+                        "file_saved_date": "2026-10-20",
+                        "fuel": "전기 (하이브리드·수소전기 제외)",
+                        "legacy_field_aliases": "region_code_2025 / region_name_2025 are deprecated aliases of current region_code / region_name; not historical values",
+                        "license": "확인 중 (통계누리 저작권보호정책에 따라 출처 표시)",
+                        "license_confirmed": false,
+                        "provider": "국토교통부 통계누리",
+                        "reference_basis": "2026년 9월 말 등록 기준",
+                        "reference_month": "2026-09",
+                        "region_code_basis": "원본 지역명 전남광주를 기존 충전기 지역코드 12에 대응; 원본 Excel에 숫자 코드 없음",
+                        "region_system": "2026_16_provinces",
+                        "source": "2026년 9월 자동차 등록자료 / 10.연료별_등록현황",
+                        "source_url": "https://stat.molit.go.kr/portal/cate/statMetaView.do?hFormId=1244&hRsId=58",
+                        "unit": "대"
+                      }
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ev-registration": {
+      "get": {
+        "operationId": "ev_registration",
+        "summary": "2026-09 순수 전기차 등록 16개 지역. 일반 지역 키와 deprecated 호환 별칭 제공.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "2026-09 등록자료의 16개 지역 코드, 전남광주=12. 과거 29/46은 허용하지 않습니다.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "51",
+                "43",
+                "44",
+                "52",
+                "47",
+                "48",
+                "50"
+              ]
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvRegistrationResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "ev_bus_count": 2947,
+                      "ev_commercial_count": 24203,
+                      "ev_noncommercial_count": 103547,
+                      "ev_passenger_count": 110169,
+                      "ev_registration_count": 127750,
+                      "ev_special_count": 175,
+                      "ev_truck_count": 14459,
+                      "reference_month": "2026-09",
+                      "region_code": "11",
+                      "region_code_2025": "11",
+                      "region_name": "서울",
+                      "region_name_2025": "서울",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 619,
+                      "ev_commercial_count": 20070,
+                      "ev_noncommercial_count": 59301,
+                      "ev_passenger_count": 64445,
+                      "ev_registration_count": 79371,
+                      "ev_special_count": 84,
+                      "ev_truck_count": 14223,
+                      "reference_month": "2026-09",
+                      "region_code": "12",
+                      "region_code_2025": "12",
+                      "region_name": "전남광주통합특별시",
+                      "region_name_2025": "전남광주통합특별시",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 1181,
+                      "ev_commercial_count": 18763,
+                      "ev_noncommercial_count": 64659,
+                      "ev_passenger_count": 71710,
+                      "ev_registration_count": 83422,
+                      "ev_special_count": 55,
+                      "ev_truck_count": 10476,
+                      "reference_month": "2026-09",
+                      "region_code": "26",
+                      "region_code_2025": "26",
+                      "region_name": "부산",
+                      "region_name_2025": "부산",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 176,
+                      "ev_commercial_count": 8105,
+                      "ev_noncommercial_count": 47605,
+                      "ev_passenger_count": 46538,
+                      "ev_registration_count": 55710,
+                      "ev_special_count": 46,
+                      "ev_truck_count": 8950,
+                      "reference_month": "2026-09",
+                      "region_code": "27",
+                      "region_code_2025": "27",
+                      "region_name": "대구",
+                      "region_name_2025": "대구",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 835,
+                      "ev_commercial_count": 40524,
+                      "ev_noncommercial_count": 63623,
+                      "ev_passenger_count": 92580,
+                      "ev_registration_count": 104147,
+                      "ev_special_count": 76,
+                      "ev_truck_count": 10656,
+                      "reference_month": "2026-09",
+                      "region_code": "28",
+                      "region_code_2025": "28",
+                      "region_name": "인천",
+                      "region_name_2025": "인천",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 251,
+                      "ev_commercial_count": 5698,
+                      "ev_noncommercial_count": 25755,
+                      "ev_passenger_count": 26272,
+                      "ev_registration_count": 31453,
+                      "ev_special_count": 21,
+                      "ev_truck_count": 4909,
+                      "reference_month": "2026-09",
+                      "region_code": "30",
+                      "region_code_2025": "30",
+                      "region_name": "대전",
+                      "region_name_2025": "대전",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 300,
+                      "ev_commercial_count": 2201,
+                      "ev_noncommercial_count": 16322,
+                      "ev_passenger_count": 14292,
+                      "ev_registration_count": 18523,
+                      "ev_special_count": 42,
+                      "ev_truck_count": 3889,
+                      "reference_month": "2026-09",
+                      "region_code": "31",
+                      "region_code_2025": "31",
+                      "region_name": "울산",
+                      "region_name_2025": "울산",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 179,
+                      "ev_commercial_count": 595,
+                      "ev_noncommercial_count": 9467,
+                      "ev_passenger_count": 8941,
+                      "ev_registration_count": 10062,
+                      "ev_special_count": 158,
+                      "ev_truck_count": 784,
+                      "reference_month": "2026-09",
+                      "region_code": "36",
+                      "region_code_2025": "36",
+                      "region_name": "세종",
+                      "region_name_2025": "세종",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 7131,
+                      "ev_commercial_count": 31041,
+                      "ev_noncommercial_count": 249210,
+                      "ev_passenger_count": 228906,
+                      "ev_registration_count": 280251,
+                      "ev_special_count": 403,
+                      "ev_truck_count": 43811,
+                      "reference_month": "2026-09",
+                      "region_code": "41",
+                      "region_code_2025": "41",
+                      "region_name": "경기",
+                      "region_name_2025": "경기",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 510,
+                      "ev_commercial_count": 3361,
+                      "ev_noncommercial_count": 29986,
+                      "ev_passenger_count": 24530,
+                      "ev_registration_count": 33347,
+                      "ev_special_count": 75,
+                      "ev_truck_count": 8232,
+                      "reference_month": "2026-09",
+                      "region_code": "51",
+                      "region_code_2025": "51",
+                      "region_name": "강원",
+                      "region_name_2025": "강원",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 462,
+                      "ev_commercial_count": 3306,
+                      "ev_noncommercial_count": 39850,
+                      "ev_passenger_count": 32712,
+                      "ev_registration_count": 43156,
+                      "ev_special_count": 63,
+                      "ev_truck_count": 9919,
+                      "reference_month": "2026-09",
+                      "region_code": "43",
+                      "region_code_2025": "43",
+                      "region_name": "충북",
+                      "region_name_2025": "충북",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 696,
+                      "ev_commercial_count": 3400,
+                      "ev_noncommercial_count": 48876,
+                      "ev_passenger_count": 38103,
+                      "ev_registration_count": 52276,
+                      "ev_special_count": 97,
+                      "ev_truck_count": 13380,
+                      "reference_month": "2026-09",
+                      "region_code": "44",
+                      "region_code_2025": "44",
+                      "region_name": "충남",
+                      "region_name_2025": "충남",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 437,
+                      "ev_commercial_count": 3327,
+                      "ev_noncommercial_count": 35099,
+                      "ev_passenger_count": 27178,
+                      "ev_registration_count": 38426,
+                      "ev_special_count": 55,
+                      "ev_truck_count": 10756,
+                      "reference_month": "2026-09",
+                      "region_code": "52",
+                      "region_code_2025": "52",
+                      "region_name": "전북",
+                      "region_name_2025": "전북",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 668,
+                      "ev_commercial_count": 4133,
+                      "ev_noncommercial_count": 57418,
+                      "ev_passenger_count": 43394,
+                      "ev_registration_count": 61551,
+                      "ev_special_count": 92,
+                      "ev_truck_count": 17397,
+                      "reference_month": "2026-09",
+                      "region_code": "47",
+                      "region_code_2025": "47",
+                      "region_name": "경북",
+                      "region_name_2025": "경북",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 1292,
+                      "ev_commercial_count": 21858,
+                      "ev_noncommercial_count": 72061,
+                      "ev_passenger_count": 75477,
+                      "ev_registration_count": 93919,
+                      "ev_special_count": 67,
+                      "ev_truck_count": 17083,
+                      "reference_month": "2026-09",
+                      "region_code": "48",
+                      "region_code_2025": "48",
+                      "region_name": "경남",
+                      "region_name_2025": "경남",
+                      "region_system": "2026_16_provinces"
+                    },
+                    {
+                      "ev_bus_count": 574,
+                      "ev_commercial_count": 26389,
+                      "ev_noncommercial_count": 52120,
+                      "ev_passenger_count": 64380,
+                      "ev_registration_count": 78509,
+                      "ev_special_count": 50,
+                      "ev_truck_count": 13505,
+                      "reference_month": "2026-09",
+                      "region_code": "50",
+                      "region_code_2025": "50",
+                      "region_name": "제주",
+                      "region_name_2025": "제주",
+                      "region_system": "2026_16_provinces"
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 16,
+                    "filters": {
+                      "region_code": null
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "ev_registration": {
+                        "author": "국토교통부",
+                        "dataset": "「2026년 09월 자동차 등록자료 통계」 10.연료별_등록현황 (자동차등록현황보고)",
+                        "file": "ev_registration_by_region_2026_09.csv",
+                        "file_saved_date": "2026-10-20",
+                        "fuel": "전기 (하이브리드·수소전기 제외)",
+                        "legacy_field_aliases": "region_code_2025 / region_name_2025 are deprecated aliases of current region_code / region_name; not historical values",
+                        "license": "확인 중 (통계누리 저작권보호정책에 따라 출처 표시)",
+                        "license_confirmed": false,
+                        "provider": "국토교통부 통계누리",
+                        "reference_basis": "2026년 9월 말 등록 기준",
+                        "reference_month": "2026-09",
+                        "region_code_basis": "원본 지역명 전남광주를 기존 충전기 지역코드 12에 대응; 원본 Excel에 숫자 코드 없음",
+                        "region_system": "2026_16_provinces",
+                        "source": "2026년 9월 자동차 등록자료 / 10.연료별_등록현황",
+                        "source_url": "https://stat.molit.go.kr/portal/cate/statMetaView.do?hFormId=1244&hRsId=58",
+                        "unit": "대"
+                      }
+                    },
+                    "totals": {
+                      "ev_registration_count": 1191873
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charger-regions": {
+      "get": {
+        "operationId": "charger_regions",
+        "summary": "2026-10-15 스냅샷의 필터 일치 충전기 지역 집계.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargerRegionsResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "charger_count": 76202,
+                      "deleted_charger_count": 696,
+                      "not_deleted_charger_count": 75506,
+                      "region_code": "11",
+                      "region_name": "서울",
+                      "share_pct": 14.447711842072833,
+                      "station_count": 13035
+                    },
+                    {
+                      "charger_count": 32913,
+                      "deleted_charger_count": 367,
+                      "not_deleted_charger_count": 32546,
+                      "region_code": "12",
+                      "region_name": "전남광주통합특별시",
+                      "share_pct": 6.240223876776766,
+                      "station_count": 8125
+                    },
+                    {
+                      "charger_count": 32765,
+                      "deleted_charger_count": 290,
+                      "not_deleted_charger_count": 32475,
+                      "region_code": "26",
+                      "region_name": "부산",
+                      "share_pct": 6.212163440664501,
+                      "station_count": 5172
+                    },
+                    {
+                      "charger_count": 25203,
+                      "deleted_charger_count": 789,
+                      "not_deleted_charger_count": 24414,
+                      "region_code": "27",
+                      "region_name": "대구",
+                      "share_pct": 4.778426833360825,
+                      "station_count": 4112
+                    },
+                    {
+                      "charger_count": 33866,
+                      "deleted_charger_count": 432,
+                      "not_deleted_charger_count": 33434,
+                      "region_code": "28",
+                      "region_name": "인천",
+                      "share_pct": 6.420910333634794,
+                      "station_count": 5275
+                    },
+                    {
+                      "charger_count": 15092,
+                      "deleted_charger_count": 125,
+                      "not_deleted_charger_count": 14967,
+                      "region_code": "30",
+                      "region_name": "대전",
+                      "share_pct": 2.861406093285782,
+                      "station_count": 2783
+                    },
+                    {
+                      "charger_count": 10694,
+                      "deleted_charger_count": 107,
+                      "not_deleted_charger_count": 10587,
+                      "region_code": "31",
+                      "region_name": "울산",
+                      "share_pct": 2.027556106652409,
+                      "station_count": 2101
+                    },
+                    {
+                      "charger_count": 6571,
+                      "deleted_charger_count": 37,
+                      "not_deleted_charger_count": 6534,
+                      "region_code": "36",
+                      "region_name": "세종",
+                      "share_pct": 1.245845443876284,
+                      "station_count": 1041
+                    },
+                    {
+                      "charger_count": 155001,
+                      "deleted_charger_count": 124,
+                      "not_deleted_charger_count": 154877,
+                      "region_code": "41",
+                      "region_name": "경기",
+                      "share_pct": 29.387808498899386,
+                      "station_count": 25022
+                    },
+                    {
+                      "charger_count": 17800,
+                      "deleted_charger_count": 26,
+                      "not_deleted_charger_count": 17774,
+                      "region_code": "43",
+                      "region_name": "충북",
+                      "share_pct": 3.374836235123703,
+                      "station_count": 3836
+                    },
+                    {
+                      "charger_count": 22462,
+                      "deleted_charger_count": 186,
+                      "not_deleted_charger_count": 22276,
+                      "region_code": "44",
+                      "region_name": "충남",
+                      "share_pct": 4.258739972660035,
+                      "station_count": 5054
+                    },
+                    {
+                      "charger_count": 23226,
+                      "deleted_charger_count": 293,
+                      "not_deleted_charger_count": 22933,
+                      "region_code": "47",
+                      "region_name": "경북",
+                      "share_pct": 4.403592494212535,
+                      "station_count": 5878
+                    },
+                    {
+                      "charger_count": 31083,
+                      "deleted_charger_count": 226,
+                      "not_deleted_charger_count": 30857,
+                      "region_code": "48",
+                      "region_name": "경남",
+                      "share_pct": 5.893260376199441,
+                      "station_count": 7006
+                    },
+                    {
+                      "charger_count": 8779,
+                      "deleted_charger_count": 30,
+                      "not_deleted_charger_count": 8749,
+                      "region_code": "50",
+                      "region_name": "제주",
+                      "share_pct": 1.664476815064662,
+                      "station_count": 3219
+                    },
+                    {
+                      "charger_count": 17813,
+                      "deleted_charger_count": 133,
+                      "not_deleted_charger_count": 17680,
+                      "region_code": "51",
+                      "region_name": "강원",
+                      "share_pct": 3.377301003160591,
+                      "station_count": 4498
+                    },
+                    {
+                      "charger_count": 17963,
+                      "deleted_charger_count": 260,
+                      "not_deleted_charger_count": 17703,
+                      "region_code": "52",
+                      "region_name": "전북",
+                      "share_pct": 3.405740634355454,
+                      "station_count": 4934
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 16,
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "all",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "station_count_additivity": "각 지역 안의 고유 충전소 수. 분류별 충전소 수는 중복 가능성이 있어 전국 값은 matched.station_count를 사용하세요.",
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charger-types": {
+      "get": {
+        "operationId": "charger_types",
+        "summary": "공식 커넥터 유형별 집계. 출력으로 임의 분류하지 않습니다.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargerTypesResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "charger_count": 40,
+                      "charger_type_code": "01",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 40,
+                      "official_definition": "DC차데모",
+                      "share_pct": 0.007583901651963,
+                      "station_count": 26
+                    },
+                    {
+                      "charger_count": 469049,
+                      "charger_type_code": "02",
+                      "definition_verified": true,
+                      "deleted_charger_count": 4024,
+                      "not_deleted_charger_count": 465025,
+                      "official_definition": "AC완속",
+                      "share_pct": 88.93053714879426,
+                      "station_count": 82388
+                    },
+                    {
+                      "charger_count": 3,
+                      "charger_type_code": "03",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 3,
+                      "official_definition": "DC차데모+AC3상",
+                      "share_pct": 0.000568792623897,
+                      "station_count": 3
+                    },
+                    {
+                      "charger_count": 43676,
+                      "charger_type_code": "04",
+                      "definition_verified": true,
+                      "deleted_charger_count": 94,
+                      "not_deleted_charger_count": 43582,
+                      "official_definition": "DC콤보",
+                      "share_pct": 8.28086221377881,
+                      "station_count": 18289
+                    },
+                    {
+                      "charger_count": 1476,
+                      "charger_type_code": "05",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1476,
+                      "official_definition": "DC차데모+DC콤보",
+                      "share_pct": 0.279845970957449,
+                      "station_count": 793
+                    },
+                    {
+                      "charger_count": 6449,
+                      "charger_type_code": "06",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 6449,
+                      "official_definition": "DC차데모+AC3상+DC콤보",
+                      "share_pct": 1.222714543837796,
+                      "station_count": 5124
+                    },
+                    {
+                      "charger_count": 287,
+                      "charger_type_code": "07",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 287,
+                      "official_definition": "AC3상",
+                      "share_pct": 0.054414494352837,
+                      "station_count": 124
+                    },
+                    {
+                      "charger_count": 600,
+                      "charger_type_code": "08",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 600,
+                      "official_definition": "DC콤보(완속)",
+                      "share_pct": 0.113758524779451,
+                      "station_count": 158
+                    },
+                    {
+                      "charger_count": 266,
+                      "charger_type_code": "10",
+                      "definition_verified": true,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 266,
+                      "official_definition": "DC콤보+NACS",
+                      "share_pct": 0.050432945985556,
+                      "station_count": 107
+                    },
+                    {
+                      "charger_count": 5587,
+                      "charger_type_code": "11",
+                      "definition_verified": true,
+                      "deleted_charger_count": 3,
+                      "not_deleted_charger_count": 5584,
+                      "official_definition": "DC콤보2(버스전용)",
+                      "share_pct": 1.059281463237985,
+                      "station_count": 567
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "classification_note": "커넥터 유형을 출력/급속 분류로 임의 변환하지 않습니다. 관측 0건인 유형은 data에 나타나지 않습니다.",
+                    "count": 10,
+                    "definition_source": "한국환경공단 활용가이드 v1.25 §3.3",
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "all",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charger-output": {
+      "get": {
+        "operationId": "charger_output",
+        "summary": "output 원문/수치/검증상태 집계와 양수값 통계. 결측 출력은 null입니다.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargerOutputResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "charger_count": 46148,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 46148,
+                      "output_kw": 3.0,
+                      "output_raw": "3",
+                      "share_pct": 8.818448650136057,
+                      "station_count": 3177,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1,
+                      "output_kw": 4.0,
+                      "output_raw": "4",
+                      "share_pct": 0.000191090592228,
+                      "station_count": 1,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1,
+                      "output_kw": 5.0,
+                      "output_raw": "5",
+                      "share_pct": 0.000191090592228,
+                      "station_count": 1,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1,
+                      "output_kw": 6.0,
+                      "output_raw": "6",
+                      "share_pct": 0.000191090592228,
+                      "station_count": 1,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 402997,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 402997,
+                      "output_kw": 7.0,
+                      "output_raw": "7",
+                      "share_pct": 77.00893539609258,
+                      "station_count": 76426,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 64,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 64,
+                      "output_kw": 10.0,
+                      "output_raw": "10",
+                      "share_pct": 0.01222979790259,
+                      "station_count": 12,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 9408,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 9408,
+                      "output_kw": 11.0,
+                      "output_raw": "11",
+                      "share_pct": 1.79778029168068,
+                      "station_count": 2129,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1,
+                      "output_kw": 12.0,
+                      "output_raw": "12",
+                      "share_pct": 0.000191090592228,
+                      "station_count": 1,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 678,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 678,
+                      "output_kw": 13.0,
+                      "output_raw": "13",
+                      "share_pct": 0.129559421530559,
+                      "station_count": 91,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 6164,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 6164,
+                      "output_kw": 14.0,
+                      "output_raw": "14",
+                      "share_pct": 1.177882410493167,
+                      "station_count": 1289,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 18,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 18,
+                      "output_kw": 17.0,
+                      "output_raw": "17",
+                      "share_pct": 0.003439630660103,
+                      "station_count": 7,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 14,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 14,
+                      "output_kw": 20.0,
+                      "output_raw": "20",
+                      "share_pct": 0.002675268291191,
+                      "station_count": 2,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 121,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 121,
+                      "output_kw": 22.0,
+                      "output_raw": "22",
+                      "share_pct": 0.023121961659584,
+                      "station_count": 25,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 261,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 261,
+                      "output_kw": 25.0,
+                      "output_raw": "25",
+                      "share_pct": 0.049874644571498,
+                      "station_count": 32,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 2095,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 2095,
+                      "output_kw": 30.0,
+                      "output_raw": "30",
+                      "share_pct": 0.400334790717583,
+                      "station_count": 423,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 1,
+                      "output_kw": 32.0,
+                      "output_raw": "32",
+                      "share_pct": 0.000191090592228,
+                      "station_count": 1,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 4,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 4,
+                      "output_kw": 35.0,
+                      "output_raw": "35",
+                      "share_pct": 0.000764362368912,
+                      "station_count": 3,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 46,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 46,
+                      "output_kw": 40.0,
+                      "output_raw": "40",
+                      "share_pct": 0.008790167242486,
+                      "station_count": 29,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 12721,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 12721,
+                      "output_kw": 50.0,
+                      "output_raw": "50",
+                      "share_pct": 2.430863423731923,
+                      "station_count": 9090,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 10,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 10,
+                      "output_kw": 60.0,
+                      "output_raw": "60",
+                      "share_pct": 0.00191090592228,
+                      "station_count": 3,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 7,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 7,
+                      "output_kw": 90.0,
+                      "output_raw": "90",
+                      "share_pct": 0.001337634145596,
+                      "station_count": 2,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 24293,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 24293,
+                      "output_kw": 100.0,
+                      "output_raw": "100",
+                      "share_pct": 4.642163756993916,
+                      "station_count": 11181,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 128,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 128,
+                      "output_kw": 105.0,
+                      "output_raw": "105",
+                      "share_pct": 0.024459595805179,
+                      "station_count": 39,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 127,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 127,
+                      "output_kw": 110.0,
+                      "output_raw": "110",
+                      "share_pct": 0.024268505212951,
+                      "station_count": 18,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 5077,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 5077,
+                      "output_kw": 120.0,
+                      "output_raw": "120",
+                      "share_pct": 0.97016693674137,
+                      "station_count": 489,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 115,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 115,
+                      "output_kw": 150.0,
+                      "output_raw": "150",
+                      "share_pct": 0.021975418106216,
+                      "station_count": 35,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 18,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 18,
+                      "output_kw": 160.0,
+                      "output_raw": "160",
+                      "share_pct": 0.003439630660103,
+                      "station_count": 2,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 22,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 22,
+                      "output_kw": 180.0,
+                      "output_raw": "180",
+                      "share_pct": 0.004203993029015,
+                      "station_count": 9,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 15,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 15,
+                      "output_kw": 196.0,
+                      "output_raw": "196",
+                      "share_pct": 0.002866358883419,
+                      "station_count": 2,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 8585,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 8585,
+                      "output_kw": 200.0,
+                      "output_raw": "200",
+                      "share_pct": 1.640512734277066,
+                      "station_count": 3347,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 12,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 12,
+                      "output_kw": 222.0,
+                      "output_raw": "222",
+                      "share_pct": 0.002293087106736,
+                      "station_count": 4,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 2393,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 2393,
+                      "output_kw": 240.0,
+                      "output_raw": "240",
+                      "share_pct": 0.457279787201516,
+                      "station_count": 308,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 320,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 320,
+                      "output_kw": 260.0,
+                      "output_raw": "260",
+                      "share_pct": 0.061148989512948,
+                      "station_count": 74,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 16,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 16,
+                      "output_kw": 270.0,
+                      "output_raw": "270",
+                      "share_pct": 0.003057449475647,
+                      "station_count": 3,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 389,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 389,
+                      "output_kw": 300.0,
+                      "output_raw": "300",
+                      "share_pct": 0.074334240376678,
+                      "station_count": 182,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 113,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 113,
+                      "output_kw": 320.0,
+                      "output_raw": "320",
+                      "share_pct": 0.02159323692176,
+                      "station_count": 40,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 644,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 644,
+                      "output_kw": 350.0,
+                      "output_raw": "350",
+                      "share_pct": 0.123062341394808,
+                      "station_count": 238,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 19,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 19,
+                      "output_kw": 360.0,
+                      "output_raw": "360",
+                      "share_pct": 0.003630721252331,
+                      "station_count": 6,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 96,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 96,
+                      "output_kw": 400.0,
+                      "output_raw": "400",
+                      "share_pct": 0.018344696853884,
+                      "station_count": 13,
+                      "value_status": "positive_numeric"
+                    },
+                    {
+                      "charger_count": 169,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 169,
+                      "output_kw": null,
+                      "output_raw": "",
+                      "share_pct": 0.032294310086526,
+                      "station_count": 95,
+                      "value_status": "missing"
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 40,
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "not_deleted",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "matched": {
+                      "charger_count": 523312,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 100590
+                    },
+                    "output_note": "output(kW)을 수치화했습니다. powerType은 전체 결측이며 실제 동시 공급전력/실측 충전속도를 뜻하지 않습니다.",
+                    "output_statistics": {
+                      "invalid_or_missing_count": 169,
+                      "max_kw": 400.0,
+                      "median_kw": 7.0,
+                      "min_kw": 3.0,
+                      "valid_positive_count": 523143
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charger-output/regions": {
+      "get": {
+        "operationId": "charger_output_regions",
+        "summary": "16개 지역의 /api/charger-output 결과를 한 번에 (지역 × 출력 히트맵용). region_code는 받되 무시합니다.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "data.common_meta와 data.regions[i]로 지역 R의 응답을 다시 만들면 {data: regions[i].data, meta: {...common_meta, filters, matched, count, output_statistics}} = /api/charger-output?{지역 외 필터}&region_code=R 와 data·meta가 같습니다. 알 수 없는 변수·반복 변수·빈 값은 400.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "common_meta",
+                        "regions"
+                      ],
+                      "properties": {
+                        "common_meta": {
+                          "type": "object",
+                          "description": "모든 지역에 공통인 meta (api_version, sources, units, warnings, same_period_shortage_rate_computed, snapshot_policy, output_note)"
+                        },
+                        "regions": {
+                          "type": "array",
+                          "minItems": 16,
+                          "maxItems": 16,
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "region_code",
+                              "data",
+                              "filters",
+                              "matched",
+                              "count",
+                              "output_statistics"
+                            ],
+                            "properties": {
+                              "region_code": {
+                                "type": "string"
+                              },
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object"
+                                },
+                                "description": "/api/charger-output data 행과 같은 형식"
+                              },
+                              "filters": {
+                                "type": "object"
+                              },
+                              "matched": {
+                                "type": "object"
+                              },
+                              "count": {
+                                "type": "integer"
+                              },
+                              "output_statistics": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "description": "공통 meta + region_count, region_filter_policy, per_region_response_rule"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/operators": {
+      "get": {
+        "operationId": "operators",
+        "summary": "운영기관 ID(busiId) 기준 집계. 표시 이름은 원본 기관명(bnm), 같은 ID의 운영기관명(busiNm) 표기는 name_variants에 보존.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "1부터 시작하는 페이지",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "페이지당 최대 반환 항목",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorsResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "charger_count": 88543,
+                      "deleted_charger_count": 6,
+                      "name_variants": [
+                        {
+                          "charger_count": 83138,
+                          "name": "GS차지비"
+                        },
+                        {
+                          "charger_count": 5059,
+                          "name": "차지비"
+                        },
+                        {
+                          "charger_count": 292,
+                          "name": "포스코ICT"
+                        },
+                        {
+                          "charger_count": 53,
+                          "name": "GS커넥트"
+                        },
+                        {
+                          "charger_count": 1,
+                          "name": "GS주차장"
+                        }
+                      ],
+                      "not_deleted_charger_count": 88537,
+                      "operator_id": "PI",
+                      "operator_name": "GS차지비",
+                      "share_pct": 16.78753509924483,
+                      "station_count": 14970
+                    },
+                    {
+                      "charger_count": 69285,
+                      "deleted_charger_count": 0,
+                      "name_variants": [
+                        {
+                          "charger_count": 36192,
+                          "name": "파워큐브"
+                        },
+                        {
+                          "charger_count": 24456,
+                          "name": "파워큐브코리아"
+                        },
+                        {
+                          "charger_count": 8568,
+                          "name": "파워큐브(SP)"
+                        },
+                        {
+                          "charger_count": 26,
+                          "name": "주차장"
+                        },
+                        {
+                          "charger_count": 10,
+                          "name": "파워큐브(sp)"
+                        },
+                        {
+                          "charger_count": 9,
+                          "name": "파워큐브코리아(SP)"
+                        },
+                        {
+                          "charger_count": 7,
+                          "name": "043-850-3650"
+                        },
+                        {
+                          "charger_count": 6,
+                          "name": "1833-8017"
+                        },
+                        {
+                          "charger_count": 5,
+                          "name": "ㅈ"
+                        },
+                        {
+                          "charger_count": 3,
+                          "name": "파워큐브(민수)"
+                        },
+                        {
+                          "charger_count": 2,
+                          "name": "파워큨브코리아"
+                        },
+                        {
+                          "charger_count": 1,
+                          "name": "인포텔"
+                        }
+                      ],
+                      "not_deleted_charger_count": 69285,
+                      "operator_id": "PW",
+                      "operator_name": "파워큐브",
+                      "share_pct": 13.136265648907063,
+                      "station_count": 7676
+                    },
+                    {
+                      "charger_count": 55112,
+                      "deleted_charger_count": 0,
+                      "name_variants": [
+                        {
+                          "charger_count": 47638,
+                          "name": "에버온"
+                        },
+                        {
+                          "charger_count": 7454,
+                          "name": "주식회사 에버온"
+                        },
+                        {
+                          "charger_count": 7,
+                          "name": "건강보험"
+                        },
+                        {
+                          "charger_count": 6,
+                          "name": "에버"
+                        },
+                        {
+                          "charger_count": 5,
+                          "name": "주식회사에버온"
+                        },
+                        {
+                          "charger_count": 1,
+                          "name": "아파트"
+                        },
+                        {
+                          "charger_count": 1,
+                          "name": "주식회사 에버"
+                        }
+                      ],
+                      "not_deleted_charger_count": 55112,
+                      "operator_id": "EV",
+                      "operator_name": "에버온",
+                      "share_pct": 10.449099696075141,
+                      "station_count": 16355
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "all",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "grouping": "운영기관 ID(busiId) 기준. 표시 이름은 원본 기관명(bnm), 같은 ID의 운영기관명(busiNm) 표기는 name_variants에 충전기 수와 함께 보존합니다. 같은 ID가 반드시 같은 법인이라는 뜻은 아닙니다.",
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "pagination": {
+                      "has_next": true,
+                      "limit": 3,
+                      "next_page": 2,
+                      "page": 1,
+                      "total_items": 144,
+                      "total_pages": 48
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "station_count_additivity": "운영기관별 고유 충전소 수를 합산하면 같은 충전소가 중복될 수 있습니다.",
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/growth": {
+      "get": {
+        "operationId": "growth",
+        "summary": "별도 전국 연도 통계. 2026 부분 연도, 정확한 집계 마감일 미기재.",
+        "parameters": [
+          {
+            "name": "year_from",
+            "in": "query",
+            "required": false,
+            "description": "시작 연도",
+            "schema": {
+              "type": "integer",
+              "minimum": 2011,
+              "maximum": 2026,
+              "default": 2011
+            }
+          },
+          {
+            "name": "year_to",
+            "in": "query",
+            "required": false,
+            "description": "종료 연도. 시작 이상이어야 함",
+            "schema": {
+              "type": "integer",
+              "minimum": 2011,
+              "maximum": 2026,
+              "default": 2026
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrowthResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "annual_installed_count": 89805,
+                      "completed_calendar_year": true,
+                      "cumulative_count": 478802,
+                      "is_partial_year": false,
+                      "measurement_cutoff_date": null,
+                      "year": 2025
+                    },
+                    {
+                      "annual_installed_count": 61408,
+                      "completed_calendar_year": false,
+                      "cumulative_count": 540210,
+                      "is_partial_year": true,
+                      "measurement_cutoff_date": null,
+                      "year": 2026
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 2,
+                    "filters": {
+                      "year_from": 2025,
+                      "year_to": 2026
+                    },
+                    "growth_warning": "2026년은 부분 연도이며 정확한 집계 마감일 미기재. API 현황과 모집단이 달라 합치거나 과거 API 재고로 간주하지 않습니다.",
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "growth": {
+                        "author": "원본 미기재",
+                        "dataset": "데이터·통계 「충전기 설치 성장 추세」 2011–2026 (2026년 부분 연도)",
+                        "file": "charger_installation_trend.csv",
+                        "file_saved_date": "2026-10-15",
+                        "geography": "전국 (지역 세분 없음)",
+                        "license": "확인 중 (공개자료 목록의 이용 안내는 이 표 적용 미확인)",
+                        "license_confirmed": false,
+                        "measurement_cutoff_date": null,
+                        "official_update_label_at_collection": "2026-09-30",
+                        "partial_year": 2026,
+                        "period": "2011–2026",
+                        "provider": "무공해차 통합누리집",
+                        "reference_basis": "집계 마감일 원본 미기재, 당시 공식 화면 갱신 표시 2026-09-30",
+                        "revision_note": "이 자료는 2026-10-15에 저장한 당시 표의 값이며 현재 공식 최신값이 아닙니다. 공식 화면은 이후 2026-10-31 갱신에서 과거 연도 수치까지 수정했고, 수정 사유는 공식적으로 확인되지 않았습니다.",
+                        "source": "충전기 설치 성장 추세_2026-10-15.xlsx",
+                        "source_filename_date": "2026-10-15",
+                        "source_url": "https://ev.or.kr/nportal/stats/statsDashboard.do",
+                        "unit": "기"
+                      }
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations": {
+      "get": {
+        "operationId": "locations",
+        "summary": "충전기 필터 후 고유 충전소 대표 좌표. bbox 적용 후 station_id 정렬/페이지네이션.",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "1부터 시작하는 페이지",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "페이지당 최대 반환 항목",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 200
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "description": "최소경도,최소위도,최대경도,최대위도. 유한 좌표·범위·순서 검사, 경계 포함",
+            "schema": {
+              "type": "string",
+              "example": "126.8,37.4,127.2,37.7"
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다. 원본 좌표 품질이 의심되는 충전소 행에만 선택 필드 coordinate_flag(placeholder / far_from_address / placeholder_far_from_address)가 붙고, meta.coordinate_quality_rule에 판정 설명이 있습니다. 좌표·건수·페이지는 이 필드와 무관합니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationsResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "address": "전남광주통합특별시 서구 내방로 111",
+                      "charger_count": 2,
+                      "deleted_charger_count": 0,
+                      "latitude": 35.15999,
+                      "longitude": 126.8513,
+                      "not_deleted_charger_count": 2,
+                      "region_code": "12",
+                      "region_name": "전남광주통합특별시",
+                      "station_count": 1,
+                      "station_id": "ACAC0003",
+                      "station_name": "삼성HW(Test)"
+                    },
+                    {
+                      "address": "전남광주통합특별시 동구 제봉로 153-4",
+                      "charger_count": 2,
+                      "deleted_charger_count": 0,
+                      "latitude": 35.15095,
+                      "longitude": 126.91934,
+                      "not_deleted_charger_count": 2,
+                      "region_code": "12",
+                      "region_name": "전남광주통합특별시",
+                      "station_count": 1,
+                      "station_id": "ACAC0004",
+                      "station_name": "궁동공영주차장"
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "coordinate_reference_system": "WGS84 geographic latitude/longitude",
+                    "filters": {
+                      "bbox": null,
+                      "charger_type": null,
+                      "deletion": "all",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "invalid_coordinate_rows_excluded_from_representative_selection": 0,
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "pagination": {
+                      "has_next": true,
+                      "limit": 2,
+                      "next_page": 2,
+                      "page": 1,
+                      "total_items": 101091,
+                      "total_pages": 50546
+                    },
+                    "representative_coordinate_rule": "충전기 필터 적용 → statId별 N 우선/충전기 ID 순 첫 유효 좌표 → 대표 좌표에 bbox → statId 순 페이지네이션. 각 행의 건수는 해당 충전소의 필터 일치 충전기 수입니다.",
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "stations_without_valid_coordinates_excluded": 0,
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations/grid": {
+      "get": {
+        "operationId": "locations_grid",
+        "summary": "지도 줌 11~15 충전소 묶음용: 화면 bbox 안 모든 충전소를 고정 격자 칸으로 집계 (bbox·zoom 필수).",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "description": "최소경도,최소위도,최대경도,최대위도. 필수. 유한 좌표·범위·순서 검사, 경계 포함. 이 줌에서 bbox를 감싸는 칸이 40,000칸을 넘으면 400",
+            "schema": {
+              "type": "string",
+              "example": "126.8,37.4,127.2,37.7"
+            }
+          },
+          {
+            "name": "zoom",
+            "in": "query",
+            "required": true,
+            "description": "지도 줌 11~15. 칸 크기 = 지도 화면 32px 상당 = 32 × 2^(17−zoom) m",
+            "schema": {
+              "type": "integer",
+              "minimum": 11,
+              "maximum": 15
+            }
+          }
+        ],
+        "description": "대표 좌표는 /api/locations와 같습니다(충전기 필터 → statId별 N 우선/충전기 ID 순 첫 유효 좌표). bbox를 감싸는 칸 중 충전소가 있는 칸만 반환하며 페이지네이션은 없습니다. meta.matched는 요청 bbox 안(경계 포함) 충전소 집계로 같은 bbox의 /api/locations meta.matched와 같습니다. meta.grid: zoom, cell_px, cell_meters, cell_degrees, origin, snapped_bbox, cell_count, station_count, charger_count. 알 수 없는 변수·반복 변수·빈 값, bbox·zoom 누락, zoom 범위 밖, 칸 수 초과는 400. 칸에 충전소가 1곳일 때의 station 행에는 /api/locations와 같은 규칙으로 선택 필드 coordinate_flag가 붙을 수 있고, meta.coordinate_quality_rule에 판정 설명이 있습니다. 칸 집계는 이 필드와 무관합니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "cell",
+                          "station_count",
+                          "charger_count",
+                          "not_deleted_charger_count",
+                          "deleted_charger_count",
+                          "latitude",
+                          "longitude",
+                          "south",
+                          "west",
+                          "north",
+                          "east",
+                          "station"
+                        ],
+                        "properties": {
+                          "cell": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            },
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "description": "격자 칸 번호 [floor(경도/칸 경도폭), floor(위도/칸 위도폭)] (bbox와 무관한 고정 격자)"
+                          },
+                          "station_count": {
+                            "type": "integer"
+                          },
+                          "charger_count": {
+                            "type": "integer"
+                          },
+                          "not_deleted_charger_count": {
+                            "type": "integer"
+                          },
+                          "deleted_charger_count": {
+                            "type": "integer"
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "description": "칸 안 충전소 대표 좌표 평균"
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "description": "칸 안 충전소 대표 좌표 평균"
+                          },
+                          "south": {
+                            "type": "number"
+                          },
+                          "west": {
+                            "type": "number"
+                          },
+                          "north": {
+                            "type": "number"
+                          },
+                          "east": {
+                            "type": "number"
+                          },
+                          "station": {
+                            "type": "object",
+                            "nullable": true,
+                            "description": "칸에 충전소가 1곳이면 그 행(/api/locations data 행과 같은 형식), 아니면 null. 의심 좌표 충전소이면 선택 필드 coordinate_flag가 있습니다(/api/locations와 같음)."
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "matched",
+                        "grid",
+                        "aggregation_rule"
+                      ],
+                      "properties": {
+                        "matched": {
+                          "type": "object",
+                          "description": "요청 bbox 안(경계 포함) 충전소의 charger_count, station_count, not_deleted_charger_count, deleted_charger_count"
+                        },
+                        "grid": {
+                          "type": "object",
+                          "required": [
+                            "zoom",
+                            "cell_px",
+                            "cell_meters",
+                            "cell_degrees",
+                            "snapped_bbox",
+                            "cell_count",
+                            "station_count",
+                            "charger_count"
+                          ],
+                          "properties": {
+                            "zoom": {
+                              "type": "integer"
+                            },
+                            "cell_px": {
+                              "type": "integer"
+                            },
+                            "cell_meters": {
+                              "type": "number"
+                            },
+                            "cell_degrees": {
+                              "type": "object",
+                              "properties": {
+                                "lat": {
+                                  "type": "number"
+                                },
+                                "lng": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "origin": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "snapped_bbox": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 4,
+                              "maxItems": 4
+                            },
+                            "cell_count": {
+                              "type": "integer"
+                            },
+                            "station_count": {
+                              "type": "integer"
+                            },
+                            "charger_count": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "aggregation_rule": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "cell": [
+                        89370,
+                        32604
+                      ],
+                      "charger_count": 5,
+                      "deleted_charger_count": 0,
+                      "east": 127.0204583,
+                      "latitude": 37.4900875,
+                      "longitude": 127.0201397,
+                      "north": 37.490285,
+                      "not_deleted_charger_count": 5,
+                      "south": 37.48989,
+                      "station": null,
+                      "station_count": 2,
+                      "west": 127.0198211
+                    },
+                    {
+                      "cell": [
+                        89372,
+                        32604
+                      ],
+                      "charger_count": 1,
+                      "deleted_charger_count": 0,
+                      "east": 127.0232022,
+                      "latitude": 37.4897723,
+                      "longitude": 127.0232022,
+                      "north": 37.4897723,
+                      "not_deleted_charger_count": 1,
+                      "south": 37.4897723,
+                      "station": {
+                        "address": "서울특별시 서초구 효령로67길 52",
+                        "charger_count": 1,
+                        "deleted_charger_count": 0,
+                        "latitude": 37.4897723,
+                        "longitude": 127.0232022,
+                        "not_deleted_charger_count": 1,
+                        "region_code": "11",
+                        "region_name": "서울",
+                        "station_count": 1,
+                        "station_id": "KE001033",
+                        "station_name": "서울서초두진한아름아파트"
+                      },
+                      "station_count": 1,
+                      "west": 127.0232022
+                    }
+                  ],
+                  "meta": {
+                    "matched": {
+                      "charger_count": 824,
+                      "deleted_charger_count": 21,
+                      "not_deleted_charger_count": 803,
+                      "station_count": 213
+                    },
+                    "grid": {
+                      "cell_count": 123,
+                      "cell_degrees": {
+                        "lat": 0.0011498383039885017,
+                        "lng": 0.0014212783068628554
+                      },
+                      "cell_meters": 128.0,
+                      "cell_px": 32,
+                      "charger_count": 967,
+                      "origin": [
+                        0,
+                        0
+                      ],
+                      "snapped_bbox": [
+                        127.01964228433339,
+                        37.48932806324111,
+                        127.04096145893634,
+                        37.510025152712906
+                      ],
+                      "station_count": 232,
+                      "zoom": 15
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charts": {
+      "get": {
+        "operationId": "charts",
+        "summary": "기존 고정 그래프 메타데이터. PNG에는 API 필터가 적용되지 않습니다.",
+        "parameters": [
+          {
+            "name": "chart_id",
+            "in": "query",
+            "required": false,
+            "description": "특정 고정 그래프 선택",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        ],
+        "description": "알 수 없는 변수·반복 변수·빈 값은 400. 빈 일치 결과는 200. 서로 다른 시점의 부족률은 계산하지 않습니다.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartsResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "caution": "로그 눈금의 막대 높이 차이는 선형 대수 차이가 아닙니다. 정격 출력은 실제 충전 속도·동시 공급전력·이용량이 아닙니다.",
+                      "chart_type": "히스토그램",
+                      "data": "charger_info_clean.csv output; charger_output_summary.csv로 구간 검산",
+                      "dpi": [
+                        199.9996,
+                        199.9996
+                      ],
+                      "filename": "07_charger_output_histogram.png",
+                      "filters_apply": false,
+                      "id": 7,
+                      "image_pixels": [
+                        2600,
+                        1600
+                      ],
+                      "image_url": "/api/charts/7/image",
+                      "metrics": {
+                        "bin_counts": [
+                          449148,
+                          16333,
+                          396,
+                          2100,
+                          46,
+                          12721,
+                          10,
+                          0,
+                          0,
+                          7,
+                          24421,
+                          127,
+                          5077,
+                          0,
+                          0,
+                          115,
+                          18,
+                          0,
+                          22,
+                          15,
+                          8585,
+                          0,
+                          12,
+                          0,
+                          2393,
+                          0,
+                          320,
+                          16,
+                          0,
+                          0,
+                          389,
+                          0,
+                          113,
+                          0,
+                          0,
+                          644,
+                          19,
+                          0,
+                          0,
+                          0,
+                          96
+                        ],
+                        "bin_edges": [
+                          0.0,
+                          10.0,
+                          20.0,
+                          30.0,
+                          40.0,
+                          50.0,
+                          60.0,
+                          70.0,
+                          80.0,
+                          90.0,
+                          100.0,
+                          110.0,
+                          120.0,
+                          130.0,
+                          140.0,
+                          150.0,
+                          160.0,
+                          170.0,
+                          180.0,
+                          190.0,
+                          200.0,
+                          210.0,
+                          220.0,
+                          230.0,
+                          240.0,
+                          250.0,
+                          260.0,
+                          270.0,
+                          280.0,
+                          290.0,
+                          300.0,
+                          310.0,
+                          320.0,
+                          330.0,
+                          340.0,
+                          350.0,
+                          360.0,
+                          370.0,
+                          380.0,
+                          390.0,
+                          400.0,
+                          410.0
+                        ],
+                        "median_kw": 7.0,
+                        "missing_rows": 169,
+                        "mode_count": 402997,
+                        "mode_kw": 7.0,
+                        "p95_kw": 100.0,
+                        "valid_positive_rows": 523143
+                      },
+                      "period": "2026년 10월 15일 04:16–04:19 KST",
+                      "purpose": "개별 충전기의 정격 출력 분포 확인",
+                      "reason": "연속 수치인 출력 분포를 고정 폭 구간에 집계합니다. 드문 고출력 구간도 보이도록 로그 세로축을 사용했습니다.",
+                      "results": "유효 양수 출력 523,143기, 결측 169기입니다. 중앙값 7kW, 최빈값 7kW(402,997기), 95백분위 100kW, 범위 3~400kW입니다.",
+                      "sha256": "7da76317a77cff919d8922e35fb6316c8db6e63ef60a0c64f4fdc05f5bb2c2b7",
+                      "title": "개별 충전기의 정격 출력 분포 확인"
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 1,
+                    "filters": {
+                      "chart_id": 7
+                    },
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chart_metadata": {
+                        "file": "chart_verification.json",
+                        "reference": "각 그래프 period 필드 참조",
+                        "source": "기존 검증된 그래프 메타데이터"
+                      }
+                    },
+                    "static_chart_warning": "PNG는 제작 당시의 고정 그래프이며 API 필터로 다시 생성하지 않습니다.",
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/charts/{chart_id}/image": {
+      "get": {
+        "operationId": "chart_image",
+        "summary": "기존 검증된 PNG 제공",
+        "parameters": [
+          {
+            "name": "chart_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "기존 이미지",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "없는 그래프"
+          },
+          "503": {
+            "description": "이미지 파일 없음"
+          }
+        }
+      }
+    },
+    "/api/station-size-distribution": {
+      "get": {
+        "operationId": "stationSizeDistribution",
+        "summary": "필터 적용 후 지역별 충전소당 고유 충전기 수의 박스플롯 통계",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "충전기 현재 16개 시도 코드",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "공식 커넥터 코드. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "모든 집계에 적용되는 삭제 필터",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Linear quartiles h=(n-1)p; observed whiskers inside inclusive 1.5 IQR fences; outliers strictly outside. Default deletion=all. Empty result is data=[]. Units for size statistics: chargers/station.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationSizeResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "charger_count": 70,
+                      "fence_high": 3.5,
+                      "fence_low": -0.5,
+                      "iqr": 1.0,
+                      "max": 6,
+                      "mean": 1.8918918918918919,
+                      "median": 2.0,
+                      "min": 1,
+                      "outlier_count": 5,
+                      "outlier_distribution": [
+                        {
+                          "charger_count": 4,
+                          "station_count": 4
+                        },
+                        {
+                          "charger_count": 6,
+                          "station_count": 1
+                        }
+                      ],
+                      "q1": 1.0,
+                      "q3": 2.0,
+                      "region_code": "36",
+                      "region_name": "세종",
+                      "sample_count": 37,
+                      "station_count": 37,
+                      "whisker_high": 2,
+                      "whisker_low": 1
+                    }
+                  ],
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 1,
+                    "deletion_policy": "all includes N and Y; not_deleted includes N; deleted includes Y. Filter before station aggregation. N does not imply availability.",
+                    "empty_policy": "Only regions with observations appear; no observations returns data=[] and sample_count=0.",
+                    "filters": {
+                      "charger_type": "04",
+                      "deletion": "not_deleted",
+                      "operator_id": "ME",
+                      "region_code": "36"
+                    },
+                    "matched": {
+                      "charger_count": 70,
+                      "deleted_charger_count": 0,
+                      "not_deleted_charger_count": 70,
+                      "station_count": 37
+                    },
+                    "quantile_method": "linear",
+                    "same_period_shortage_rate_computed": false,
+                    "sample_count": 37,
+                    "sample_unit": "One (zcode, statId) after filters; count distinct chgerId within that station.",
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "station_count_additivity": "Regional samples use (zcode, statId); national matched.station_count uses distinct statId.",
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ],
+                    "whisker_iqr_multiplier": 1.5,
+                    "whisker_rule": "Observed minimum/maximum within inclusive [Q1 - 1.5*IQR, Q3 + 1.5*IQR]; outliers strictly outside."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regional-disparity": {
+      "get": {
+        "operationId": "regionalDisparity",
+        "summary": "16개 시도의 충전 인프라 구성 격차 5개 지표(값·전국 기준·순위)",
+        "parameters": [
+          {
+            "name": "region_code",
+            "in": "query",
+            "required": false,
+            "description": "요청 호환을 위해 받지만 무시합니다. 항상 16개 시도를 모두 비교합니다(meta.region_filter_policy).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "11",
+                "12",
+                "26",
+                "27",
+                "28",
+                "30",
+                "31",
+                "36",
+                "41",
+                "43",
+                "44",
+                "47",
+                "48",
+                "50",
+                "51",
+                "52"
+              ]
+            }
+          },
+          {
+            "name": "charger_type",
+            "in": "query",
+            "required": false,
+            "description": "충전기 유형 필터(공식 커넥터 코드). 모든 지표의 모집단에 적용됩니다. 09는 관측 0건",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09",
+                "10",
+                "11"
+              ]
+            }
+          },
+          {
+            "name": "deletion",
+            "in": "query",
+            "required": false,
+            "description": "삭제 필터. 단, deletion_share 지표는 이 값과 관계없이 삭제 상태 전체(all)로 계산합니다.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "not_deleted",
+                "deleted"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "operator_id",
+            "in": "query",
+            "required": false,
+            "description": "CSV에 관측된 busiId 기관 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Always returns all 16 regions (region_code ignored). Metrics: high_100kw = output_kw >= 100 / positive numeric output count (missing, non-positive, non-numeric excluded); chargers_per_station = charger count / distinct statId; type_mix = type count / regional charger count; operator_hhi = sum((operator charger count / charger count)^2) * 10000 with operators grouped by operator ID (busiId; name variants of one ID count as one operator); deletion_share = delYn=Y / all rows, deletion filter forced to all. National values sum numerators and denominators nationwide before division (not an average of regional ratios); national HHI is recalculated from nationwide operator counts. Ranks: descending competition rank, ties share rank, null values unranked (no rank key). Supply-composition indicators only: no demand, shortage or EV-per-charger ratio is computed. Example shows 1 of 16 regions.",
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionalDisparityResponse"
+                },
+                "example": {
+                  "data": {
+                    "national": {
+                      "chargers_per_station": {
+                        "denominator": 101091,
+                        "numerator": 527433,
+                        "value": 5.2174080778704335
+                      },
+                      "deletion_share": {
+                        "denominator": 527433,
+                        "numerator": 4121,
+                        "value_pct": 0.781331467693527
+                      },
+                      "high_100kw": {
+                        "denominator": 527264,
+                        "numerator": 42417,
+                        "value_pct": 8.04473660253687
+                      },
+                      "operator_hhi": {
+                        "operator_count": 144,
+                        "scale": "0-10000",
+                        "value": 810.9183170226236
+                      },
+                      "type_mix": [
+                        {
+                          "charger_count": 40,
+                          "charger_type_code": "01",
+                          "denominator": 527433,
+                          "value_pct": 0.007583901651963377
+                        },
+                        {
+                          "charger_count": 469049,
+                          "charger_type_code": "02",
+                          "denominator": 527433,
+                          "value_pct": 88.93053714879426
+                        },
+                        {
+                          "charger_count": 3,
+                          "charger_type_code": "03",
+                          "denominator": 527433,
+                          "value_pct": 0.0005687926238972532
+                        },
+                        {
+                          "charger_count": 43676,
+                          "charger_type_code": "04",
+                          "denominator": 527433,
+                          "value_pct": 8.28086221377881
+                        },
+                        {
+                          "charger_count": 1476,
+                          "charger_type_code": "05",
+                          "denominator": 527433,
+                          "value_pct": 0.2798459709574486
+                        },
+                        {
+                          "charger_count": 6449,
+                          "charger_type_code": "06",
+                          "denominator": 527433,
+                          "value_pct": 1.2227145438377955
+                        },
+                        {
+                          "charger_count": 287,
+                          "charger_type_code": "07",
+                          "denominator": 527433,
+                          "value_pct": 0.054414494352837225
+                        },
+                        {
+                          "charger_count": 600,
+                          "charger_type_code": "08",
+                          "denominator": 527433,
+                          "value_pct": 0.11375852477945067
+                        },
+                        {
+                          "charger_count": 266,
+                          "charger_type_code": "10",
+                          "denominator": 527433,
+                          "value_pct": 0.05043294598555646
+                        },
+                        {
+                          "charger_count": 5587,
+                          "charger_type_code": "11",
+                          "denominator": 527433,
+                          "value_pct": 1.0592814632379848
+                        }
+                      ]
+                    },
+                    "regions": [
+                      {
+                        "charger_count": 76202,
+                        "metrics": {
+                          "chargers_per_station": {
+                            "denominator": 13035,
+                            "numerator": 76202,
+                            "rank": 6,
+                            "value": 5.845953202915228
+                          },
+                          "deletion_share": {
+                            "denominator": 76202,
+                            "numerator": 696,
+                            "rank": 7,
+                            "value_pct": 0.9133618540195796
+                          },
+                          "high_100kw": {
+                            "denominator": 76191,
+                            "numerator": 4175,
+                            "rank": 14,
+                            "value_pct": 5.479649827407437
+                          },
+                          "operator_hhi": {
+                            "operator_count": 97,
+                            "rank": 6,
+                            "scale": "0-10000",
+                            "value": 932.1321261219317
+                          },
+                          "type_mix": [
+                            {
+                              "charger_count": 7,
+                              "charger_type_code": "01",
+                              "denominator": 76202,
+                              "rank": 4,
+                              "value_pct": 0.009186110600771635
+                            },
+                            {
+                              "charger_count": 70118,
+                              "charger_type_code": "02",
+                              "denominator": 76202,
+                              "rank": 3,
+                              "value_pct": 92.01595758641506
+                            },
+                            {
+                              "charger_count": 1,
+                              "charger_type_code": "03",
+                              "denominator": 76202,
+                              "rank": 1,
+                              "value_pct": 0.0013123015143959476
+                            },
+                            {
+                              "charger_count": 4152,
+                              "charger_type_code": "04",
+                              "denominator": 76202,
+                              "rank": 15,
+                              "value_pct": 5.448675887771975
+                            },
+                            {
+                              "charger_count": 148,
+                              "charger_type_code": "05",
+                              "denominator": 76202,
+                              "rank": 10,
+                              "value_pct": 0.19422062413060023
+                            },
+                            {
+                              "charger_count": 707,
+                              "charger_type_code": "06",
+                              "denominator": 76202,
+                              "rank": 13,
+                              "value_pct": 0.927797170677935
+                            },
+                            {
+                              "charger_count": 54,
+                              "charger_type_code": "07",
+                              "denominator": 76202,
+                              "rank": 6,
+                              "value_pct": 0.07086428177738116
+                            },
+                            {
+                              "charger_count": 104,
+                              "charger_type_code": "08",
+                              "denominator": 76202,
+                              "rank": 7,
+                              "value_pct": 0.13647935749717854
+                            },
+                            {
+                              "charger_count": 5,
+                              "charger_type_code": "10",
+                              "denominator": 76202,
+                              "rank": 12,
+                              "value_pct": 0.006561507571979737
+                            },
+                            {
+                              "charger_count": 906,
+                              "charger_type_code": "11",
+                              "denominator": 76202,
+                              "rank": 3,
+                              "value_pct": 1.1889451720427286
+                            }
+                          ]
+                        },
+                        "region_code": "11",
+                        "region_name": "서울",
+                        "station_count": 13035
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "api_version": "1.0",
+                    "count": 16,
+                    "deletion_share_policy": "Deletion share always uses all deletion statuses regardless of the requested deletion filter.",
+                    "deletion_warning": "삭제 표시 비중은 자료상 delYn 표기이며 실제 이용 가능 여부가 아닙니다.",
+                    "filters": {
+                      "charger_type": null,
+                      "deletion": "all",
+                      "deletion_share_deletion_filter": "all",
+                      "operator_id": null,
+                      "region_code": null
+                    },
+                    "matched": {
+                      "charger_count": 527433,
+                      "deleted_charger_count": 4121,
+                      "not_deleted_charger_count": 523312,
+                      "station_count": 101091
+                    },
+                    "metric_rules": {
+                      "chargers_per_station": "charger count / distinct statId within region",
+                      "deletion_share": "delYn=Y / all delYn rows; deletion filter forced to all for this metric",
+                      "high_100kw": "output_kw >= 100 / positive numeric output count; missing/nonpositive/nonnumeric excluded",
+                      "operator_hhi": "sum((operator charger count / denominator)^2) * 10000; operators grouped by operator ID (busiId); name variants (busiNm) of one ID count as one operator",
+                      "type_mix": "charger type count / regional charger count"
+                    },
+                    "national_basis": "Nationwide numerator and denominator are summed independently before division; national HHI is recalculated from nationwide operator counts.",
+                    "ranking_policy": "Descending competition rank; ties share rank; null values are unranked.",
+                    "region_count": 16,
+                    "region_filter_policy": "region_code is accepted for request compatibility but ignored; always compares all 16 regions.",
+                    "same_period_shortage_rate_computed": false,
+                    "snapshot_policy": "프로세스 시작 시 CSV를 읽은 고정 스냅샷. 갱신은 서버 재시작으로 반영.",
+                    "sources": {
+                      "chargers": {
+                        "author": "한국환경공단",
+                        "dataset": "「전기자동차 충전소 정보」 getChargerInfo",
+                        "file": "charger_info_clean.csv",
+                        "license": "공공누리 제1유형 (출처표시)",
+                        "license_confirmed": true,
+                        "platform": "공공데이터포털",
+                        "provider": "한국환경공단",
+                        "reference_basis": "2026-10-15 조회 시점 현황",
+                        "region_system": "2026_16_provinces",
+                        "snapshot_date": "2026-10-15",
+                        "snapshot_end_at": "2026-10-15T04:19:04+09:00",
+                        "snapshot_start_at": "2026-10-15T04:16:31+09:00",
+                        "source": "한국환경공단 getChargerInfo",
+                        "source_url": "https://www.data.go.kr/data/15076352/openapi.do",
+                        "unit": "기 / 곳 / kW"
+                      }
+                    },
+                    "units": {
+                      "charger_count": "기",
+                      "ev_registration_count": "대",
+                      "output_kw": "kW",
+                      "share_pct": "%",
+                      "station_count": "곳"
+                    },
+                    "warnings": [
+                      "전기차 등록은 2026-09, 충전기 API는 2026-10-15 조회 자료입니다. 서로 다른 시점입니다.",
+                      "비삭제 표시(delYn=N)는 실제 이용 가능 상태를 뜻하지 않습니다.",
+                      "statUpdDt는 상태 갱신일시이며 설치일이 아닙니다.",
+                      "전남광주통합특별시(12)를 과거 광주(29)·전남(46)으로 분할하지 않습니다."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청변수 검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류. 내부 정보는 노출하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "meta"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "parameter"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "parameter": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          "meta": {
+            "type": "object"
+          }
+        }
+      },
+      "Meta": {
+        "type": "object",
+        "required": [
+          "api_version",
+          "sources",
+          "units",
+          "filters",
+          "warnings",
+          "same_period_shortage_rate_computed"
+        ],
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "same_period_shortage_rate_computed": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "matched": {
+            "type": "object",
+            "properties": {
+              "charger_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "station_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_deleted_charger_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deleted_charger_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "total_items": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              },
+              "has_next": {
+                "type": "boolean"
+              },
+              "next_page": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "OverviewResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "chargers": {
+                "type": "object",
+                "properties": {
+                  "charger_count": {
+                    "type": "integer"
+                  },
+                  "deleted_charger_count": {
+                    "type": "integer"
+                  },
+                  "not_deleted_charger_count": {
+                    "type": "integer"
+                  },
+                  "station_count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "charger_count",
+                  "deleted_charger_count",
+                  "not_deleted_charger_count",
+                  "station_count"
+                ]
+              },
+              "ev_registration": {
+                "type": "object",
+                "properties": {
+                  "ev_registration_count": {
+                    "type": "integer"
+                  },
+                  "reference_month": {
+                    "type": "string"
+                  },
+                  "region_count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ev_registration_count",
+                  "reference_month",
+                  "region_count"
+                ]
+              },
+              "national_snapshot_totals": {
+                "type": "object",
+                "properties": {
+                  "charger_count": {
+                    "type": "integer"
+                  },
+                  "deleted_charger_count": {
+                    "type": "integer"
+                  },
+                  "ev_registration_count": {
+                    "type": "integer"
+                  },
+                  "not_deleted_charger_count": {
+                    "type": "integer"
+                  },
+                  "station_count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "charger_count",
+                  "deleted_charger_count",
+                  "ev_registration_count",
+                  "not_deleted_charger_count",
+                  "station_count"
+                ]
+              }
+            },
+            "required": [
+              "chargers",
+              "ev_registration",
+              "national_snapshot_totals"
+            ]
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "EvRegistrationResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ev_bus_count": {
+                  "type": "integer"
+                },
+                "ev_commercial_count": {
+                  "type": "integer"
+                },
+                "ev_noncommercial_count": {
+                  "type": "integer"
+                },
+                "ev_passenger_count": {
+                  "type": "integer"
+                },
+                "ev_registration_count": {
+                  "type": "integer"
+                },
+                "ev_special_count": {
+                  "type": "integer"
+                },
+                "ev_truck_count": {
+                  "type": "integer"
+                },
+                "reference_month": {
+                  "type": "string"
+                },
+                "region_code_2025": {
+                  "type": "string"
+                },
+                "region_name_2025": {
+                  "type": "string"
+                },
+                "region_system": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ev_bus_count",
+                "ev_commercial_count",
+                "ev_noncommercial_count",
+                "ev_passenger_count",
+                "ev_registration_count",
+                "ev_special_count",
+                "ev_truck_count",
+                "reference_month",
+                "region_code_2025",
+                "region_name_2025",
+                "region_system"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "ChargerRegionsResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "charger_count": {
+                  "type": "integer"
+                },
+                "deleted_charger_count": {
+                  "type": "integer"
+                },
+                "not_deleted_charger_count": {
+                  "type": "integer"
+                },
+                "region_code": {
+                  "type": "string"
+                },
+                "region_name": {
+                  "type": "string"
+                },
+                "share_pct": {
+                  "type": "number"
+                },
+                "station_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "charger_count",
+                "deleted_charger_count",
+                "not_deleted_charger_count",
+                "region_code",
+                "region_name",
+                "share_pct",
+                "station_count"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "ChargerTypesResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "charger_count": {
+                  "type": "integer"
+                },
+                "charger_type_code": {
+                  "type": "string"
+                },
+                "definition_verified": {
+                  "type": "boolean"
+                },
+                "deleted_charger_count": {
+                  "type": "integer"
+                },
+                "not_deleted_charger_count": {
+                  "type": "integer"
+                },
+                "official_definition": {
+                  "type": "string"
+                },
+                "share_pct": {
+                  "type": "number"
+                },
+                "station_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "charger_count",
+                "charger_type_code",
+                "definition_verified",
+                "deleted_charger_count",
+                "not_deleted_charger_count",
+                "official_definition",
+                "share_pct",
+                "station_count"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "ChargerOutputResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "charger_count": {
+                  "type": "integer"
+                },
+                "deleted_charger_count": {
+                  "type": "integer"
+                },
+                "not_deleted_charger_count": {
+                  "type": "integer"
+                },
+                "output_kw": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "output_raw": {
+                  "type": "string"
+                },
+                "share_pct": {
+                  "type": "number"
+                },
+                "station_count": {
+                  "type": "integer"
+                },
+                "value_status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "charger_count",
+                "deleted_charger_count",
+                "not_deleted_charger_count",
+                "output_kw",
+                "output_raw",
+                "share_pct",
+                "station_count",
+                "value_status"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "OperatorsResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "charger_count": {
+                  "type": "integer"
+                },
+                "deleted_charger_count": {
+                  "type": "integer"
+                },
+                "name_variants": {
+                  "type": "array",
+                  "description": "같은 운영기관 ID에 기록된 운영기관명(busiNm) 표기와 충전기 수(많은 순). 합계 = charger_count",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "charger_count"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "charger_count": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "not_deleted_charger_count": {
+                  "type": "integer"
+                },
+                "operator_id": {
+                  "type": "string",
+                  "description": "운영기관 ID(busiId). 집계 단위"
+                },
+                "operator_name": {
+                  "type": "string",
+                  "description": "대표 이름 = 원본 기관명(bnm). 같은 ID가 반드시 같은 법인이라는 뜻은 아님"
+                },
+                "share_pct": {
+                  "type": "number"
+                },
+                "station_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "charger_count",
+                "deleted_charger_count",
+                "name_variants",
+                "not_deleted_charger_count",
+                "operator_id",
+                "operator_name",
+                "share_pct",
+                "station_count"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "GrowthResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "annual_installed_count": {
+                  "type": "integer"
+                },
+                "completed_calendar_year": {
+                  "type": "boolean"
+                },
+                "cumulative_count": {
+                  "type": "integer"
+                },
+                "is_partial_year": {
+                  "type": "boolean"
+                },
+                "measurement_cutoff_date": {
+                  "nullable": true
+                },
+                "year": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "annual_installed_count",
+                "completed_calendar_year",
+                "cumulative_count",
+                "is_partial_year",
+                "measurement_cutoff_date",
+                "year"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "LocationsResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "charger_count": {
+                  "type": "integer"
+                },
+                "coordinate_flag": {
+                  "type": "string",
+                  "enum": [
+                    "placeholder",
+                    "far_from_address",
+                    "placeholder_far_from_address"
+                  ],
+                  "description": "선택 필드. 원본 좌표 품질이 의심되는 충전소 행에만 있고 정상 행에는 키가 없습니다(실제 위치 오류 확정 아님). placeholder: 주소 시군구가 2개 이상 다른 충전소 3곳 이상이 같은 좌표를 공유하거나 위도·경도가 모두 소수 1자리 이하. far_from_address: 주소 시군구 충전소 대표 좌표 중앙값에서 100km 초과. 필터 없는 대표 좌표로 판정하며, 행 좌표가 판정 좌표와 같을 때만 붙습니다. 판정 설명은 meta.coordinate_quality_rule."
+                },
+                "deleted_charger_count": {
+                  "type": "integer"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "not_deleted_charger_count": {
+                  "type": "integer"
+                },
+                "region_code": {
+                  "type": "string"
+                },
+                "region_name": {
+                  "type": "string"
+                },
+                "station_count": {
+                  "type": "integer"
+                },
+                "station_id": {
+                  "type": "string"
+                },
+                "station_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "charger_count",
+                "deleted_charger_count",
+                "latitude",
+                "longitude",
+                "not_deleted_charger_count",
+                "region_code",
+                "region_name",
+                "station_count",
+                "station_id",
+                "station_name"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "ChartsResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "caution": {
+                  "type": "string"
+                },
+                "chart_type": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "string"
+                },
+                "dpi": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "filters_apply": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "image_pixels": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "image_url": {
+                  "type": "string"
+                },
+                "metrics": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "period": {
+                  "type": "string"
+                },
+                "purpose": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "results": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "caution",
+                "chart_type",
+                "data",
+                "dpi",
+                "filename",
+                "filters_apply",
+                "id",
+                "image_pixels",
+                "image_url",
+                "metrics",
+                "period",
+                "purpose",
+                "reason",
+                "results",
+                "sha256",
+                "title"
+              ]
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        }
+      },
+      "StationSizeRegion": {
+        "type": "object",
+        "required": [
+          "region_code",
+          "region_name",
+          "station_count",
+          "sample_count",
+          "charger_count",
+          "min",
+          "max",
+          "whisker_low",
+          "whisker_high",
+          "outlier_count",
+          "q1",
+          "median",
+          "q3",
+          "mean",
+          "iqr",
+          "fence_low",
+          "fence_high",
+          "outlier_distribution"
+        ],
+        "properties": {
+          "region_code": {
+            "type": "string"
+          },
+          "region_name": {
+            "type": "string"
+          },
+          "station_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "charger_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "whisker_low": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "whisker_high": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outlier_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "q1": {
+            "type": "number"
+          },
+          "median": {
+            "type": "number"
+          },
+          "q3": {
+            "type": "number"
+          },
+          "mean": {
+            "type": "number"
+          },
+          "iqr": {
+            "type": "number"
+          },
+          "fence_low": {
+            "type": "number"
+          },
+          "fence_high": {
+            "type": "number"
+          },
+          "outlier_distribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "charger_count",
+                "station_count"
+              ],
+              "properties": {
+                "charger_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "기/곳"
+                },
+                "station_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "해당 크기의 충전소 빈도/곳"
+                }
+              }
+            }
+          }
+        }
+      },
+      "StationSizeMeta": {
+        "type": "object",
+        "required": [
+          "api_version",
+          "sources",
+          "units",
+          "filters",
+          "warnings",
+          "same_period_shortage_rate_computed"
+        ],
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "same_period_shortage_rate_computed": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "matched": {
+            "type": "object",
+            "properties": {
+              "charger_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "station_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_deleted_charger_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deleted_charger_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "total_items": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              },
+              "has_next": {
+                "type": "boolean"
+              },
+              "next_page": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quantile_method": {
+            "type": "string",
+            "enum": [
+              "linear"
+            ]
+          },
+          "whisker_iqr_multiplier": {
+            "type": "number",
+            "enum": [
+              1.5
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "StationSizeResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StationSizeRegion"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/StationSizeMeta"
+          }
+        }
+      },
+      "DisparityRatio": {
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "value_pct"
+        ],
+        "properties": {
+          "numerator": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value_pct": {
+            "type": "number",
+            "nullable": true,
+            "description": "numerator / denominator × 100. 분모 0이면 null"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "내림차순 경쟁 순위(동률 같은 순위). 값이 null이면 키가 없습니다."
+          }
+        }
+      },
+      "DisparityPerStation": {
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "value"
+        ],
+        "properties": {
+          "numerator": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "충전기 수"
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "고유 statId 수"
+          },
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "충전기 수 / 고유 충전소 수. 충전소 0곳이면 null"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "내림차순 경쟁 순위(동률 같은 순위). 값이 null이면 키가 없습니다."
+          }
+        }
+      },
+      "DisparityHHI": {
+        "type": "object",
+        "required": [
+          "value",
+          "scale",
+          "operator_count"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Σ(운영기관 ID(busiId)별 충전기 수 / 충전기 수)² × 10000. 운영기관 ID 기준이며 같은 ID의 운영기관명 표기는 하나로 셉니다. 충전기 0기면 null"
+          },
+          "scale": {
+            "type": "string",
+            "enum": [
+              "0-10000"
+            ]
+          },
+          "operator_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "운영기관 ID(busiId) 수"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "내림차순 경쟁 순위(동률 같은 순위). 값이 null이면 키가 없습니다."
+          }
+        }
+      },
+      "DisparityTypeShare": {
+        "type": "object",
+        "required": [
+          "charger_type_code",
+          "charger_count",
+          "denominator",
+          "value_pct"
+        ],
+        "properties": {
+          "charger_type_code": {
+            "type": "string",
+            "enum": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "11"
+            ]
+          },
+          "charger_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "지역(또는 전국) 충전기 수"
+          },
+          "value_pct": {
+            "type": "number",
+            "nullable": true
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "내림차순 경쟁 순위(동률 같은 순위). 값이 null이면 키가 없습니다."
+          }
+        }
+      },
+      "DisparityMetrics": {
+        "type": "object",
+        "required": [
+          "high_100kw",
+          "chargers_per_station",
+          "type_mix",
+          "operator_hhi",
+          "deletion_share"
+        ],
+        "properties": {
+          "high_100kw": {
+            "$ref": "#/components/schemas/DisparityRatio"
+          },
+          "chargers_per_station": {
+            "$ref": "#/components/schemas/DisparityPerStation"
+          },
+          "type_mix": {
+            "type": "array",
+            "description": "전국에서 관측된 유형마다 1개. 충전기가 있는 지역은 없는 유형을 0으로 채우고, 충전기 0기 지역은 빈 배열",
+            "items": {
+              "$ref": "#/components/schemas/DisparityTypeShare"
+            }
+          },
+          "operator_hhi": {
+            "$ref": "#/components/schemas/DisparityHHI"
+          },
+          "deletion_share": {
+            "$ref": "#/components/schemas/DisparityRatio"
+          }
+        }
+      },
+      "RegionalDisparityRow": {
+        "type": "object",
+        "required": [
+          "region_code",
+          "region_name",
+          "charger_count",
+          "station_count",
+          "metrics"
+        ],
+        "properties": {
+          "region_code": {
+            "type": "string",
+            "enum": [
+              "11",
+              "12",
+              "26",
+              "27",
+              "28",
+              "30",
+              "31",
+              "36",
+              "41",
+              "43",
+              "44",
+              "47",
+              "48",
+              "50",
+              "51",
+              "52"
+            ]
+          },
+          "region_name": {
+            "type": "string"
+          },
+          "charger_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "필터 적용 후 지역 충전기 수"
+          },
+          "station_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/DisparityMetrics"
+          }
+        }
+      },
+      "RegionalDisparityMeta": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Meta"
+          },
+          {
+            "type": "object",
+            "required": [
+              "count",
+              "region_count",
+              "metric_rules",
+              "national_basis",
+              "region_filter_policy",
+              "deletion_share_policy",
+              "ranking_policy",
+              "deletion_warning"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "enum": [
+                  16
+                ]
+              },
+              "region_count": {
+                "type": "integer",
+                "enum": [
+                  16
+                ]
+              },
+              "metric_rules": {
+                "type": "object",
+                "required": [
+                  "high_100kw",
+                  "chargers_per_station",
+                  "type_mix",
+                  "operator_hhi",
+                  "deletion_share"
+                ],
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "national_basis": {
+                "type": "string"
+              },
+              "region_filter_policy": {
+                "type": "string"
+              },
+              "deletion_share_policy": {
+                "type": "string"
+              },
+              "ranking_policy": {
+                "type": "string"
+              },
+              "deletion_warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "RegionalDisparityResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "regions",
+              "national"
+            ],
+            "properties": {
+              "regions": {
+                "type": "array",
+                "minItems": 16,
+                "maxItems": 16,
+                "items": {
+                  "$ref": "#/components/schemas/RegionalDisparityRow"
+                }
+              },
+              "national": {
+                "$ref": "#/components/schemas/DisparityMetrics"
+              }
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RegionalDisparityMeta"
+          }
+        }
+      }
+    }
+  }
+}

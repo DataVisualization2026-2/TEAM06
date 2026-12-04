@@ -1,0 +1,4634 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--point);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--btn);
+  color: var(--btn-ink);
+  padding: 8px 14px;
+  border-radius: var(--r-ctl);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ================= shell ================= */
+.shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100%;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 26px 16px 20px;
+  background: var(--bg-rail);
+  border-right: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.brand-name {
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.brand-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--t-sm);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  opacity: 0.8;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+}
+.nav-item.active {
+  color: var(--ink);
+  background: var(--point-soft);
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--point);
+}
+.nav-item.active svg {
+  color: var(--point);
+  opacity: 1;
+}
+.nav-ko {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.sidebar-foot strong {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.api-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--muted);
+  vertical-align: 1px;
+}
+.api-dot.ok {
+  background: var(--good);
+}
+.api-dot.err {
+  background: var(--critical);
+}
+
+.main {
+  min-width: 0;
+  padding: 26px 32px 64px;
+}
+
+.mobile-bar {
+  display: none;
+}
+
+/* ================= page head ================= */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.page-title {
+  font-family: var(--font-num);
+  font-stretch: 100%;
+  font-weight: 650;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.page-lede {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  max-width: 62ch;
+}
+
+/* two-clock rail: the datasets' reference times, always visible */
+.clock-rail {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.clock {
+  padding: 8px 14px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  line-height: 1.35;
+}
+.clock b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+.clock + .clock {
+  border-left: 1px dashed var(--line-strong);
+}
+
+/* ================= filter bar ================= */
+.filterbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+  margin: 0 -12px 22px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(17, 17, 17, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid transparent;
+}
+.filterbar.stuck {
+  border-color: var(--line);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 150px;
+}
+.field-label {
+  font-size: var(--t-sm);
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.select,
+.input {
+  appearance: none;
+  height: 38px;
+  padding: 0 34px 0 12px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line-strong);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b6b0ca' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 12px center,
+    var(--panel);
+  font-size: var(--t-sm);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.input {
+  background: var(--panel);
+  padding-right: 12px;
+  cursor: text;
+}
+.select:hover,
+.input:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.select.is-set {
+  border-color: rgba(163, 163, 163, 0.65);
+  background-color: rgba(163, 163, 163, 0.1);
+}
+.select option {
+  background: var(--panel);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  height: 38px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.segmented button:hover {
+  color: var(--ink);
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--btn-ink);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  font-size: var(--t-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+.btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: var(--t-xs);
+}
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover {
+  color: var(--ink);
+  background: var(--panel-2);
+  border-color: var(--line);
+}
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ================= grid ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+/* 같은 행의 카드는 위·아래 경계를 맞춥니다(행 높이 = 가장 긴 카드). 남는 높이는 .card-body가 차트를 세로 가운데 두어 흡수합니다. */
+.grid > .card,
+.grid > .card-stack {
+  align-self: stretch;
+}
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+/* ================= cards ================= */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 22px 20px;
+  border-radius: var(--r-card);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: var(--t-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.card-sub {
+  margin-top: 3px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.card-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.card-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+.scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.scope::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.scope.on {
+  border-color: rgba(163, 163, 163, 0.45);
+  color: var(--point);
+}
+.scope.on::before {
+  background: var(--point);
+}
+
+.refetching {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.refetching::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--point), transparent);
+  animation: sweep 1.1s var(--ease) infinite;
+}
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
+}
+
+/* ================= hero: the gap ================= */
+.hero {
+  padding: 26px 28px 24px;
+  border-radius: var(--r-hero);
+  background:
+var(--panel);
+  border: 1px solid var(--line-strong);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-title {
+  font-family: var(--font-num);
+  font-stretch: 118%;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+.hero-text {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  max-width: 58ch;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0;
+}
+.timeline-axis {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 44px;
+  margin-bottom: 18px;
+}
+.timeline-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--axis), var(--axis));
+}
+.timeline-gap {
+  position: absolute;
+  top: 14px;
+  height: 16px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, rgba(163, 163, 163, 0.28) 0 2px, transparent 2px 7px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.timeline-gap-label {
+  position: absolute;
+  top: -6px;
+  transform: translate(-50%, -100%);
+  font-size: var(--t-xs);
+  color: var(--point);
+  white-space: nowrap;
+}
+.timeline-pin {
+  position: absolute;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 2px solid var(--point);
+}
+.timeline-pin.b {
+  border-color: var(--point);
+}
+.timeline-tick {
+  position: absolute;
+  top: 38px;
+  transform: translateX(-50%);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.snap {
+  padding-right: 24px;
+}
+.snap + .snap {
+  padding-left: 24px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.snap-when {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.snap-when b {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.snap-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 8px;
+}
+.big {
+  font-family: var(--font-num);
+  font-stretch: 112%;
+  font-weight: 650;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.big small {
+  font-family: var(--font-ui);
+  font-size: var(--t-md);
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+.big-label {
+  margin-top: 6px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.big.secondary {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  color: var(--ink-2);
+}
+
+/* ================= KPI tiles ================= */
+.kpi-value {
+  font-family: var(--font-num);
+  font-stretch: 110%;
+  font-weight: 650;
+  font-size: var(--t-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-value small {
+  font-family: var(--font-ui);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  font-weight: 500;
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.kpi-label {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.kpi-meta {
+  margin-top: 8px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+/* split meter: not-deleted vs deleted */
+.meter {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin-top: 14px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--panel-3);
+}
+.meter span {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+.swatch.hatched {
+  background-color: transparent !important;
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4px) !important;
+}
+
+/* ================= states ================= */
+.state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 160px;
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.state svg {
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+}
+.state-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+.state-detail {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.state.error svg {
+  color: var(--critical);
+}
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--panel-2) 0%, var(--panel-3) 50%, var(--panel-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ================= notices ================= */
+.notice {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(163, 163, 163, 0.07);
+  border: 1px solid rgba(163, 163, 163, 0.22);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.notice svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--point);
+}
+.notice strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.notice.warn {
+  background: rgba(212, 212, 212, 0.07);
+  border-color: rgba(212, 212, 212, 0.28);
+}
+.notice.warn svg {
+  color: var(--warn);
+}
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.note-list li {
+  position: relative;
+  padding-left: 16px;
+}
+.note-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--point);
+}
+
+/* region system explainer */
+.regions-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.region-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.region-box b {
+  display: block;
+  font-size: var(--t-sm);
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.region-codes {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.code {
+  font-family: var(--font-num);
+  font-size: var(--t-xs);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--panel-3);
+  color: var(--point);
+}
+.region-arrow {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+/* ================= table ================= */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+/* 표 공통: 헤더·셀 모두 왼쪽 정렬(숫자 포함), 같은 패딩·행 높이·글자 크기. 숫자는 고정폭 숫자로 자릿수를 맞춥니다. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+.table th,
+.table td {
+  height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 40px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--t-xs);
+  letter-spacing: 0.01em;
+}
+.table td {
+  color: var(--ink-2);
+}
+.table td.n,
+.table th.n {
+  text-align: left;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.table td.n {
+  color: var(--ink);
+}
+.table tbody tr {
+  transition: background 0.12s;
+}
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.table tbody tr.is-selected {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table .wrap {
+  white-space: normal;
+  min-width: 200px;
+}
+.table .muted {
+  color: var(--muted);
+}
+.bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.bar-cell i {
+  display: block;
+  height: 6px;
+  border-radius: 0 3px 3px 0;
+  background: var(--point);
+  min-width: 2px;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.badge.partial {
+  color: var(--warn);
+  border-color: rgba(212, 212, 212, 0.45);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.page-input {
+  width: 64px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  text-align: center;
+  font-family: var(--font-num);
+}
+
+/* ================= chart tooltip ================= */
+.tt {
+  min-width: 170px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(45, 45, 45, 0.97);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+}
+.tt-title {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  margin-bottom: 6px;
+}
+.tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 1.8;
+}
+.tt-row b {
+  font-family: var(--font-num);
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tt-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tt-note {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-num);
+}
+
+/* ================= modal ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px;
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(6px);
+  animation: fade 0.18s var(--ease);
+}
+.modal {
+  width: min(1120px, 100%);
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-hero);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.9);
+  animation: rise 0.22s var(--ease);
+}
+.modal-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head > div {
+  min-width: 0;
+}
+.modal-head .icon-btn {
+  flex: none;
+}
+.modal-title {
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+.modal-body > * {
+  min-width: 0;
+}
+.modal-body {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 24px 26px;
+  display: grid;
+  gap: 22px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--point);
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 22px;
+  font-size: var(--t-xs);
+}
+.meta-grid dt {
+  color: var(--muted);
+}
+.meta-grid dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+.static-figure {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.static-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose {
+  display: grid;
+  gap: 10px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  max-width: 78ch;
+}
+.prose h4 {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+}
+
+/* ================= combobox ================= */
+.combo {
+  position: relative;
+}
+.combo .input {
+  width: 240px;
+  padding-right: 34px;
+}
+.combo-list {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(100%, 300px);
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8);
+}
+.combo-option {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+.combo-option small {
+  color: var(--muted);
+  font-family: var(--font-num);
+}
+.combo-option[aria-selected='true'],
+.combo-option.active {
+  background: rgba(163, 163, 163, 0.18);
+}
+.combo-empty {
+  padding: 10px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+/* ================= map ================= */
+.map-wrap {
+  position: relative;
+  height: 560px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #171717;
+}
+.map-wrap .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #171717;
+  font-family: var(--font-ui);
+}
+.map-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--panel-3);
+  overflow: hidden;
+}
+.map-progress i {
+  display: block;
+  height: 100%;
+  background: var(--point);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--panel-2) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8) !important;
+}
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  font-size: var(--t-xs);
+  line-height: 1.6;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--muted) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--panel-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(17, 17, 17, 0.8) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--ink-2) !important;
+}
+.pop-title {
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+.pop-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pop-row b {
+  font-family: var(--font-num);
+}
+
+/* stat strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+.stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.stat-label {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.stat-value {
+  margin-top: 2px;
+  font-family: var(--font-num);
+  font-stretch: 108%;
+  font-weight: 600;
+  font-size: var(--t-xl);
+  font-variant-numeric: tabular-nums;
+}
+.stat-value small {
+  font-family: var(--font-ui);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  margin-left: 2px;
+  font-weight: 400;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.spacer {
+  flex: 1;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: var(--t-xs);
+}
+
+/* gallery of preserved report charts */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.2s var(--ease);
+}
+.thumb:hover {
+  border-color: rgba(163, 163, 163, 0.5);
+  transform: translateY(-2px);
+}
+.thumb img {
+  width: 100%;
+  aspect-ratio: 13 / 8;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #fff;
+}
+.thumb span {
+  padding: 0 4px;
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+/* ================= responsive ================= */
+@media (max-width: 1280px) {
+  .span-3 { grid-column: span 6; }
+  .span-4 { grid-column: span 6; }
+  .span-5, .span-7 { grid-column: span 12; }
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    z-index: 900;
+    left: 0;
+    top: 0;
+    width: 272px;
+    transform: translateX(-100%);
+    transition: transform 0.25s var(--ease);
+  }
+  .sidebar.open {
+    transform: none;
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.7);
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 10px 16px;
+    background: rgba(17, 17, 17, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .main {
+    padding: 20px 16px 48px;
+  }
+  .filterbar {
+    position: static;
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .span-3,
+  .span-4,
+  .span-6,
+  .span-8 {
+    grid-column: span 12;
+  }
+  .grid {
+    gap: 14px;
+  }
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  .snap + .snap {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .field {
+    min-width: 0;
+    flex: 1 1 calc(50% - 7px);
+  }
+  .field .select,
+  .field .input,
+  .field .segmented,
+  .field .combo,
+  .field .combo .input {
+    width: 100%;
+  }
+  .combo-list {
+    width: 100%;
+  }
+  .segmented button {
+    flex: 1;
+    padding: 0 6px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .hero {
+    padding: 20px 18px;
+  }
+  .clock-rail {
+    width: 100%;
+  }
+  .clock {
+    flex: 1;
+  }
+  .regions-pair {
+    grid-template-columns: 1fr;
+  }
+  .modal-backdrop {
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    height: 100%;
+    border-radius: 0;
+  }
+  .modal-head {
+    padding: 14px 16px 12px;
+  }
+  .modal-body {
+    padding: 16px 16px 22px;
+  }
+}
+
+.state .btn svg {
+  width: 15px;
+  height: 15px;
+  color: inherit;
+}
+
+/* ================= v2: analysis-first components ================= */
+.card {
+  padding: 22px 24px;
+}
+.card-title {
+  font-size: 1.0625rem;
+}
+.card-sub {
+  font-size: var(--t-sm);
+  margin-top: 4px;
+}
+.chart-no {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-family: var(--font-num);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--point);
+  background: var(--point-soft);
+  vertical-align: 2px;
+}
+
+/* compact two-clock strip (replaces the tall hero) */
+.timestrip {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px;
+  border-radius: var(--r-card);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.timestrip-end {
+  display: grid;
+  gap: 2px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.timestrip-end b {
+  font-family: var(--font-num);
+  font-size: var(--t-md);
+  color: var(--ink);
+  font-weight: 600;
+}
+.timestrip-end.right {
+  text-align: right;
+}
+.timestrip-gap {
+  position: relative;
+  height: 22px;
+}
+.timestrip-gap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 11px);
+  opacity: 0.6;
+}
+.timestrip-gap::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 6px;
+  height: 10px;
+  background:
+    radial-gradient(circle, var(--point) 4px, transparent 4.5px) left center / 10px 10px no-repeat,
+    radial-gradient(circle, var(--compare) 4px, transparent 4.5px) right center / 10px 10px no-repeat;
+}
+.timestrip-gap span {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  background: var(--panel);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.kpi {
+  display: grid;
+  gap: 10px;
+}
+.kpi-label {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.kpi-value {
+  font-stretch: 100%;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.kpi-meta {
+  margin-top: 0;
+  font-size: var(--t-xs);
+}
+.kpi.point .kpi-value,
+.kpi.compare .kpi-value {
+  color: var(--accent); /* 핵심 KPI 2개(전기차 등록·충전기)만 포인트 색 */
+}
+
+/* analysis panel under each chart */
+.insight {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px 28px;
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.insight.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.insight h3 {
+  margin: 0 0 4px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.insight-findings ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.insight-findings li {
+  position: relative;
+  padding-left: 14px;
+}
+.insight-findings li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--point);
+}
+.insight-findings b,
+.insight p b {
+  color: var(--ink);
+  font-weight: 600;
+  font-family: var(--font-num);
+}
+.insight-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.insight-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: var(--t-xs);
+  line-height: 1.55;
+}
+.insight-meta dt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.insight-meta dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+.insight-meta code {
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  color: var(--compare);
+}
+
+/* pending (needs backend aggregate) */
+.card.pending {
+  border-style: dashed;
+  border-color: rgba(212, 212, 212, 0.35);
+}
+.pending-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid rgba(212, 212, 212, 0.35);
+  white-space: nowrap;
+}
+.spec {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* heatmap */
+.heatmap {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: var(--t-xs);
+}
+.heatmap th {
+  font-weight: 500;
+  color: var(--muted);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.heatmap th[scope='row'] {
+  text-align: right;
+  color: var(--ink-2);
+  padding-right: 10px;
+}
+.heatmap td {
+  height: 30px;
+  min-width: 64px;
+  padding: 0 6px;
+  border-radius: 4px;
+  text-align: center;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  transition: outline-color 0.1s;
+  outline: 1px solid transparent;
+}
+.heatmap td:hover,
+.heatmap td:focus {
+  outline-color: var(--ink-2);
+}
+.heatmap tr.is-selected th[scope='row'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.heat-legend i {
+  display: block;
+  width: 160px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* treemap labels */
+.tm-label {
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  margin: 18px 0 -6px;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  color: var(--ink);
+}
+.section-title small {
+  margin-left: 10px;
+  font-size: var(--t-sm);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .insight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timestrip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .timestrip-gap {
+    display: none;
+  }
+  .timestrip-end.right {
+    text-align: left;
+  }
+}
+
+/* OSM 표준 타일을 어두운 무채색 톤으로 (원본 타일은 변경하지 않고 표시만 필터) */
+.leaflet-tile-pane .osm-dark {
+  filter: grayscale(1) invert(1) brightness(0.82) contrast(0.92);
+}
+
+.card-body {
+  flex: none;
+}
+.span-4 .regions-pair,
+.span-5 .regions-pair {
+  grid-template-columns: 1fr;
+}
+.span-4 .region-arrow,
+.span-5 .region-arrow {
+  display: none;
+}
+/* Leaflet 패널(z-index 400+)이 고정 필터 막대 위로 올라오지 않도록 지도 영역을 격리 */
+.map-wrap {
+  isolation: isolate;
+  z-index: 0;
+}
+.filterbar {
+  z-index: 40;
+}
+@media (max-width: 560px) {
+  .card-head {
+    flex-wrap: wrap;
+  }
+  .card-head > div:first-child {
+    flex: 1 1 100%;
+  }
+  .card-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ================= v3: 분석 영역 가독성 ================= */
+.insight,
+.insight.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.8;
+}
+.insight h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.insight-key {
+  padding: 14px 18px 14px 16px;
+  border-radius: 10px;
+  background: var(--point-soft);
+  border-left: 3px solid var(--point);
+}
+.insight-key-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.insight-key ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.90625rem; /* 14.5px */
+  line-height: 1.75;
+}
+.insight-key li {
+  position: relative;
+  padding-left: 16px;
+}
+.insight-key li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--point);
+}
+.insight-key b,
+.insight-interp b {
+  color: #fff;
+  font-weight: 650;
+  font-family: var(--font-num);
+}
+.insight-interp p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  max-width: 92ch;
+  font-size: 0.9375rem;
+}
+.insight-more {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.insight-more summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  border-radius: 6px;
+}
+.insight-more summary::-webkit-details-marker {
+  display: none;
+}
+.insight-more summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s var(--ease);
+}
+.insight-more[open] summary::before {
+  transform: rotate(45deg);
+}
+.insight-more summary:hover {
+  color: var(--ink);
+}
+.insight-more .insight-meta {
+  margin-top: 12px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.insight-more .insight-meta dt {
+  color: var(--muted);
+}
+.insight-more .insight-meta dd {
+  color: var(--ink-2);
+}
+@media (max-width: 560px) {
+  .insight-more .insight-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .insight-more .insight-meta dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* 외부 떠 있는 위젯(브라우저 확장 등)이 마지막 내용을 가리지 않도록 하단 여백 확보 */
+.main {
+  padding-bottom: 120px;
+}
+
+/* ================= v4: motion ================= */
+:root {
+  --hover: 160ms;
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transition: opacity 260ms ease-out;
+}
+.skeleton-chart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+}
+.skeleton-bar {
+  display: block;
+  height: 12px;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Recharts 막대·조각 호버 */
+.recharts-bar-rectangle path,
+.recharts-sector {
+  transition: opacity var(--hover) ease-out, filter var(--hover) ease-out;
+}
+.recharts-bar-rectangle:hover path {
+  filter: brightness(1.12);
+}
+
+/* 도넛: 활성 조각 외 흐리게 */
+.donut-dim .recharts-pie-sector path {
+  opacity: 0.45;
+}
+.donut-dim .recharts-pie-sector.is-active path,
+.donut-dim .recharts-active-shape path {
+  opacity: 1;
+}
+.donut-legend li {
+  transition: opacity var(--hover) ease-out;
+  border-radius: 6px;
+  cursor: default;
+}
+.donut-legend.has-active li:not(.is-active) {
+  opacity: 0.5;
+}
+
+/* 산점도 점: 순차 등장 + 호버 확대 */
+.scatter-pt {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--hover) ease-out, filter var(--hover) ease-out;
+}
+.scatter-pt.enter {
+  animation: pt-in 360ms ease-out both;
+}
+.scatter-pt:hover {
+  transform: scale(1.4);
+  filter: brightness(1.15);
+}
+@keyframes pt-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* 히트맵: 필터 변경 시 색 전환, 호버 강조 */
+.heatmap td {
+  transition: background-color 380ms ease-out, color 380ms ease-out, outline-color var(--hover) ease-out, filter var(--hover) ease-out;
+}
+.heatmap td:hover,
+.heatmap td:focus {
+  filter: brightness(1.12);
+}
+.heatmap tbody tr:hover th[scope='row'] {
+  color: var(--ink);
+}
+
+/* 박스플롯 */
+.bx-body {
+  transform-box: view-box;
+}
+.bx-body.enter {
+  animation: bx-in 480ms ease-out both;
+}
+@keyframes bx-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+}
+.bx-out {
+  animation: fade-in 300ms ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.bx-box {
+  transition: fill-opacity var(--hover) ease-out, stroke-width var(--hover) ease-out;
+}
+.bx-row.is-hover .bx-box {
+  fill-opacity: 0.55;
+  stroke-width: 2.2;
+}
+.bx-q {
+  opacity: 0;
+  transition: opacity var(--hover) ease-out;
+  pointer-events: none;
+}
+.bx-row.is-hover .bx-q {
+  opacity: 1;
+}
+
+/* 트리맵 */
+.tm-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tm-cell.enter {
+  animation: tm-in 460ms ease-out both;
+}
+@keyframes tm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.tm-cell rect {
+  transition: filter var(--hover) ease-out, stroke var(--hover) ease-out, stroke-width var(--hover) ease-out;
+}
+.tm-cell:hover rect {
+  filter: brightness(1.12);
+  stroke: #f5f5f5;
+  stroke-width: 1.5;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transition: none;
+  }
+  .scatter-pt.enter,
+  .bx-body.enter,
+  .bx-out,
+  .tm-cell.enter {
+    animation: none;
+  }
+}
+
+/* 좁은 화면에서 SVG 차트가 카드 안쪽 폭보다 넓을 때 카드 안에서만 가로 스크롤 */
+.chart-hscroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+.modal .tabs {
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@media (max-width: 560px) {
+  .modal .tabs {
+    padding: 0 16px;
+  }
+}
+
+/* ================= 지도 탐색기: 지도(약 70%) + 분석 패널(약 30%) ================= */
+.geo-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 3fr);
+  gap: 14px;
+  height: 680px;
+}
+.geo-map.map-wrap {
+  height: 100%;
+  min-height: 0;
+}
+.geo-map .cg-mark-canvas {
+  pointer-events: none;
+}
+.geo-map .leaflet-control-zoom {
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.geo-map .leaflet-control-zoom a {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 34, 34, 0.94) !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 17px;
+}
+.geo-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+.geo-map .leaflet-control-zoom a:hover {
+  background: var(--panel-3) !important;
+}
+.geo-map .leaflet-control-zoom a.leaflet-disabled {
+  color: var(--muted) !important;
+  background: rgba(34, 34, 34, 0.94) !important;
+}
+.geo-topbar {
+  position: absolute;
+  z-index: 500;
+  inset: 12px 12px auto 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.geo-topbar > * {
+  pointer-events: auto;
+}
+.geo-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 40px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 640px;
+  padding: 5px 6px 5px 6px;
+  border-radius: 10px;
+  background: rgba(34, 34, 34, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.geo-status .state {
+  min-height: 0 !important;
+  padding: 6px 8px;
+}
+.geo-status-mode {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(163, 163, 163, 0.16);
+  color: var(--point);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.geo-status-text {
+  min-width: 0;
+}
+.geo-status-text b {
+  color: var(--ink);
+  font-family: var(--font-num);
+}
+.geo-status-text:last-child,
+.geo-status-text:only-child {
+  padding-right: 6px;
+}
+.geo-progress {
+  flex: 1 0 100%;
+  margin: 0 2px 1px;
+  height: 3px;
+}
+.geo-basemap.segmented {
+  flex: none;
+  height: 32px;
+  background: rgba(34, 34, 34, 0.94);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.geo-basemap.segmented button {
+  font-size: var(--t-xs);
+  padding: 0 10px;
+}
+.geo-legend {
+  position: absolute;
+  z-index: 500;
+  left: 12px;
+  /* 카카오맵 SDK가 왼쪽 아래(지도 아래 끝에서 약 20px 높이)에 그리는 로고·축척을 가리지 않도록 그 위에 둡니다. */
+  bottom: 28px;
+  max-width: min(280px, calc(100% - 24px));
+  border-radius: 10px;
+  background: rgba(34, 34, 34, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.geo-legend-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.geo-legend-toggle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+}
+.geo-legend.is-collapsed .geo-legend-toggle::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+.geo-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 10px;
+  display: grid;
+  gap: 6px;
+}
+.geo-legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+.geo-key {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.geo-key-count {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #7fd1b4; /* MAP_COLORS.cluster */
+  box-shadow: inset 0 0 0 1.5px #0f3d30, 0 0 0 3px rgba(47, 164, 127, 0.28);
+  color: #08241c;
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 700;
+}
+.geo-key-count.is-selected {
+  background: #1f6f58; /* MAP_COLORS.select */
+  box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 0 3px rgba(31, 111, 88, 0.3);
+  color: #ffffff;
+}
+.geo-key-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 6px;
+  border-radius: 50%;
+  border: 1px solid #111111;
+}
+.geo-key-ring {
+  width: 16px;
+  height: 16px;
+  margin: 0 3px;
+  border-radius: 50%;
+  border: 2.5px solid #1f6f58; /* MAP_COLORS.select: 선택 충전소 고리 + 민트 후광 */
+  background: rgba(31, 111, 88, 0.3);
+}
+.geo-tooltip {
+  position: absolute;
+  z-index: 600;
+  max-width: 240px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8);
+  font-size: var(--t-xs);
+  line-height: 1.55;
+  color: var(--ink);
+  pointer-events: none;
+}
+.geo-tooltip .muted {
+  margin-top: 2px;
+}
+
+/* 분석 패널 */
+.geo-panel {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  flex-direction: column;
+}
+.geo-panel-head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.geo-eyebrow {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.geo-panel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.geo-panel-title {
+  margin: 0;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.geo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.geo-chip {
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.geo-panel-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.geo-panel-section:last-of-type {
+  border-bottom: 0;
+}
+.geo-panel-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-height: 26px;
+}
+.geo-panel-section-head h4 {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.geo-mini-seg.segmented {
+  height: 30px;
+  padding: 2px;
+}
+.geo-mini-seg.segmented button {
+  font-size: var(--t-xs);
+  padding: 0 10px;
+}
+.geo-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.geo-kpi-wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.geo-kpi-wide .geo-kpi-value {
+  margin-top: 0;
+}
+@media (min-width: 561px) and (max-width: 1100px) {
+  .geo-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .geo-kpi-wide {
+    grid-column: auto;
+    display: block;
+  }
+  .geo-kpi-wide .geo-kpi-value {
+    margin-top: 4px;
+  }
+}
+.geo-kpi {
+  min-width: 0;
+  padding: 10px 10px 9px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.geo-kpi-label {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.geo-kpi-value {
+  margin-top: 4px;
+  font-family: var(--font-num);
+  font-weight: 650;
+  font-size: var(--t-lg);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.geo-kpi-value small {
+  margin-left: 2px;
+  font-family: var(--font-ui);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.geo-split {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.geo-split b {
+  color: var(--ink);
+}
+.geo-split-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.geo-split-bar i {
+  display: block;
+  height: 100%;
+  background: var(--s1);
+}
+.geo-note,
+.geo-hint,
+.geo-empty {
+  margin: 10px 0 0;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.geo-empty {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line-strong);
+}
+.geo-hint {
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+.geo-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.geo-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+.geo-bar-label .num {
+  flex: none;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.geo-bar-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.geo-bar-track {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--panel-3);
+  overflow: hidden;
+}
+.geo-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.geo-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 2px 0;
+}
+.geo-skeleton .skeleton {
+  height: 14px;
+  border-radius: 6px;
+}
+.geo-panel .state {
+  padding: 12px;
+}
+.geo-station {
+  background: rgba(163, 163, 163, 0.06);
+  border-left: 2px solid var(--compare);
+}
+.geo-station-name {
+  font-size: var(--t-md);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.geo-station-addr {
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.geo-station-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+.geo-station-stats div {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+.geo-station-stats dt,
+.geo-station-meta dt {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.geo-station-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-num);
+  font-weight: 650;
+  color: var(--ink);
+}
+.geo-station-meta {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.geo-station-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--t-xs);
+}
+.geo-station-meta dd {
+  margin: 0;
+  color: var(--ink-2);
+  text-align: right;
+}
+.geo-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.geo-icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.geo-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.geo-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 4px;
+}
+.geo-group-item {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.geo-group-item:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.geo-group-item[aria-pressed='true'] {
+  border-color: var(--compare);
+  color: var(--ink);
+  background: rgba(163, 163, 163, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .geo-explorer {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .geo-map.map-wrap {
+    height: 540px;
+  }
+  .geo-panel {
+    overflow: visible;
+  }
+}
+@media (max-width: 560px) {
+  .geo-map.map-wrap {
+    height: 460px;
+  }
+  .geo-topbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .geo-basemap.segmented {
+    align-self: flex-end;
+  }
+  .geo-status {
+    max-width: 100%;
+  }
+  .geo-kpi-value {
+    font-size: var(--t-md);
+  }
+}
+
+/* ================= v5: 카드 규격·정렬 ================= */
+/* 카드 본문: 같은 행에서 남는 높이를 차트 위아래로 고르게 나눠, 분석 결과·해석·분석 근거 버튼이 카드 아래쪽에 정렬됩니다.
+   그래프 자체의 크기는 바꾸지 않습니다. */
+.card > .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* 세로로 쌓는 카드 묶음(그래프 카드 + 짧은 안내 카드): 묶음 전체가 옆 카드와 같은 높이, 마지막 카드가 남는 높이를 차지 */
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.card-stack > .card {
+  flex: none;
+}
+.card-stack > .card:last-child {
+  flex: 1 0 auto;
+}
+.card-stack > .card:last-child > .card-body {
+  justify-content: flex-start;
+}
+/* 그래프 옆의 표 카드: 행 높이는 옆 그래프 카드가 정하고, 표는 그 안에서 스크롤 (넓은 화면에서 나란히 놓일 때만) */
+@media (min-width: 1281px) {
+  .card-table-fill .card-body {
+    position: relative;
+    min-height: 320px;
+  }
+  .card-table-fill .card-body > .reveal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-table-fill .card-body .table-wrap {
+    flex: 1;
+    min-height: 0;
+    max-height: none !important;
+    overflow: auto;
+  }
+}
+/* 분석 영역은 카드 아래쪽에 붙고, 분석 근거 버튼은 항상 마지막 줄 */
+.card > .insight {
+  flex: none;
+}
+
+/* 분석 근거 버튼 (카드 안에서 펼치지 않고 오른쪽 패널을 엽니다) */
+.evidence-btn {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 8px 4px 4px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.evidence-btn svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.15em;
+}
+.evidence-btn:hover,
+.evidence-btn[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+.evidence-btn:hover > span:first-of-type,
+.evidence-btn[aria-expanded='true'] > span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.evidence-btn-detail {
+  color: var(--muted);
+}
+
+/* 분석 근거 패널: 가운데 확대 창(.modal)과 구분되는 오른쪽 패널 */
+.panel-backdrop {
+  place-items: stretch end;
+  padding: 0;
+  background: rgba(8, 8, 8, 0.5);
+  backdrop-filter: none;
+}
+.modal.side-panel {
+  width: min(480px, 100%);
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  border-left-color: var(--line-strong);
+  animation: panel-in 0.22s var(--ease);
+}
+.side-panel .modal-head {
+  padding: 20px 24px 18px;
+}
+.side-panel .modal-body {
+  display: block;
+  padding: 22px 24px 32px;
+}
+.modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: var(--r-chip);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--compare);
+  background: rgba(163, 163, 163, 0.12);
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+@media (max-width: 560px) {
+  .panel-backdrop {
+    place-items: end stretch;
+  }
+  .modal.side-panel {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-width: 1px 0 0;
+    border-top-color: var(--line-strong);
+    border-radius: 16px 16px 0 0;
+    animation: sheet-in 0.22s var(--ease);
+  }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal.side-panel {
+    animation: none;
+  }
+}
+
+/* 자료 해석 기준: 같은 규격의 세 블록 (기준 시점·지역 체계·주의사항) */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.notes-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.notes-block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.notes-block-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--point);
+}
+.notes-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.notes-dates div {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel-3);
+}
+.notes-dates dt {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.notes-dates dd {
+  margin: 2px 0 0;
+  font-size: var(--t-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.notes-text {
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.notes-text strong {
+  color: var(--ink);
+}
+.notes-block .regions-pair {
+  grid-template-columns: 1fr;
+}
+.notes-block .region-arrow {
+  display: none;
+}
+.notes-block .region-box {
+  background: var(--panel-3);
+}
+.notes-block p.small {
+  margin-bottom: 0 !important;
+  line-height: 1.7;
+}
+.notes-block .note-list {
+  line-height: 1.7;
+}
+@media (max-width: 1100px) {
+  .notes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* KPI 카드(span-3)는 기존처럼 위에서부터 배치합니다. */
+.card.span-3 > .card-body {
+  justify-content: flex-start;
+}
+/* 카드 묶음 안의 지역 체계 안내: 넓은 화면에서는 두 상자를 나란히 두어 묶음 높이를 옆 그래프 카드에 맞춥니다. */
+@media (min-width: 1281px) {
+  .card-stack .regions-pair {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .card-stack .region-arrow {
+    display: block;
+  }
+  .card-stack .region-codes {
+    flex-wrap: wrap;
+  }
+}
+
+/* ================= 분석 근거 본문 (오른쪽 패널·차트 확대 창 공통) ================= */
+/* 패널 머리: 분류(분석 근거) · 그래프 번호 → 그래프 제목 → 분석 기준 */
+.side-panel .modal-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0;
+  background: none;
+  color: var(--compare);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.evidence-no {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--point);
+  background: var(--point-soft);
+}
+.side-panel .modal-title {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.side-panel .modal-head .card-sub {
+  margin-top: 6px;
+}
+.evidence-basis {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.evidence-basis::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.evidence-basis.dynamic::before {
+  background: var(--compare);
+}
+
+.evidence {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.evidence-section {
+  min-width: 0;
+}
+.evidence-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.evidence-title svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--point);
+}
+.evidence-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+/* 주의사항: 은은한 배경의 안내 영역 */
+.evidence-caution {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(212, 212, 212, 0.07);
+}
+.evidence-caution .evidence-title svg {
+  color: var(--s3);
+}
+/* 데이터 출처부터는 가는 구분선 아래 참고 정보 */
+.evidence-divided {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.evidence-source {
+  display: grid;
+  gap: 4px;
+}
+.evidence-source-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.evidence-source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.evidence-source-meta code {
+  font-family: var(--font-num);
+  font-size: 0.8125rem;
+  color: var(--compare);
+}
+.evidence-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evidence-vars li {
+  min-width: 0;
+  max-width: 100%;
+}
+.evidence-vars code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--panel-3);
+  font-family: var(--font-num);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+/* 차트 확대 창 안: 같은 본문을 '분석 근거' 제목 아래에 */
+.insight-more.is-inline > h3 {
+  margin-bottom: 14px;
+}
+@media (max-width: 560px) {
+  .side-panel .modal-head {
+    padding: 16px 18px 14px;
+  }
+  .side-panel .modal-body {
+    padding: 18px 18px 28px;
+  }
+  .side-panel .modal-title {
+    font-size: 1.125rem;
+  }
+  .evidence {
+    gap: 18px;
+  }
+}
+
+/* '해석' 문단: 문장마다 새 줄에서 시작 (문구는 그대로, 표시만). 문장 사이는 좁게 */
+.insight-interp .sentence-line {
+  display: block;
+}
+/* 한국어 문장이 단어 중간('입니/다')에서 끊기지 않도록 띄어쓰기 단위로 줄바꿈, 긴 숫자·영문은 필요할 때만 끊음 */
+.insight-interp p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.insight-interp .sentence-line + .sentence-line {
+  margin-top: 2px;
+}
+
+/* ================= 두 지역 비교 (Regional Explorer) =================
+   지역 A = 흰색(#F5F5F5), 지역 B = 회색(#A3A3A3) + A·B 글자 표기. 막대는 장식이며 수치는 같은 행의 텍스트·표에 있습니다. */
+.cmp-a { --cmp: var(--g-1); --cmp-soft: rgba(255, 255, 255, 0.08); }
+.cmp-b { --cmp: var(--g-3); --cmp-soft: rgba(255, 255, 255, 0.04); }
+.cmp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cmp, var(--point));
+  flex: none;
+}
+.cmp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cmp-tag-key {
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cmp);
+  letter-spacing: 0.02em;
+}
+.cmp-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cmp-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.cmp-field {
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+.cmp-select.is-set.cmp-a {
+  border-color: rgba(163, 163, 163, 0.65);
+  background-color: rgba(163, 163, 163, 0.1);
+}
+.cmp-select.is-set.cmp-b {
+  border-color: rgba(163, 163, 163, 0.65);
+  background-color: rgba(163, 163, 163, 0.1);
+}
+.cmp-select:focus-visible {
+  outline: 2px solid var(--cmp);
+  outline-offset: 2px;
+}
+.cmp-swap,
+.cmp-clear {
+  height: 38px;
+}
+.cmp-status:empty {
+  display: none;
+}
+.cmp-hint {
+  margin: 0;
+}
+.cmp-basis {
+  display: grid;
+  gap: 8px;
+}
+.cmp-basis p {
+  margin: 0;
+}
+.cmp-card > .card-body {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.cmp-duo {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.cmp-duo-label {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.cmp-duo-row {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-sm);
+}
+.cmp-duo-name {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cmp-duo-track,
+.cmp-mix-track {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.cmp-duo-track i,
+.cmp-mix-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cmp);
+}
+.cmp-duo-val {
+  color: var(--ink);
+  min-width: 88px;
+  text-align: right;
+}
+.cmp-table th[scope='row'] {
+  color: var(--ink-2);
+  font-weight: 400;
+  position: static;
+  background: none;
+  white-space: normal;
+  min-width: 140px;
+}
+.cmp-table td.n {
+  color: var(--ink);
+}
+.cmp-table td.n.muted {
+  color: var(--muted);
+}
+.cmp-times {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.cmp-mix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+.cmp-mix-block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmp-mix-title {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.cmp-mix-title .muted {
+  font-weight: 400;
+  font-size: 12px;
+}
+.cmp-mix th,
+.cmp-mix td {
+  padding: 8px 12px;
+}
+.cmp-mix-label {
+  min-width: 96px !important;
+}
+.cmp-mix-cell {
+  min-width: 150px;
+}
+.cmp-mix-cell .cmp-mix-track {
+  margin-bottom: 4px;
+  height: 8px;
+}
+.cmp-mix-cell .num {
+  color: var(--ink);
+}
+.cmp-mix-count {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--muted) !important;
+}
+.cmp-note {
+  margin: 0;
+}
+.cmp-ops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cmp-ops-col {
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cmp);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.cmp-ops-col ol {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: var(--t-sm);
+}
+.cmp-ops-col li {
+  color: var(--ink-2);
+}
+.cmp-ops-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cmp-ops-col .num {
+  color: var(--ink);
+}
+@media (max-width: 1280px) {
+  /* 두 비교 카드는 표 4열이 잘리지 않도록 좁은 화면에서 한 줄씩 */
+  .grid > .cmp-card.span-6 {
+    grid-column: span 12;
+  }
+  .cmp-mix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .cmp-field {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .cmp-swap,
+  .cmp-clear {
+    flex: 1 1 auto;
+  }
+  .cmp-ops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-duo-val {
+    min-width: 0;
+  }
+  .cmp-table th,
+  .cmp-table td {
+    padding: 8px 10px;
+  }
+  .cmp-table th[scope='row'] {
+    min-width: 96px;
+  }
+}
+/* 비교 표 가로 스크롤 안내: 넘칠 때만 문구와 가장자리 그림자를 표시 */
+.cmp-scroll {
+  position: relative;
+}
+.cmp-scroll-hint {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cmp-scroll-hint span {
+  color: var(--ink-2);
+  margin-right: 4px;
+}
+.cmp-scroll::before,
+.cmp-scroll::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 22px;
+  height: var(--cmp-table-h, calc(100% - 26px));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 2;
+}
+.cmp-scroll::before {
+  left: 1px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45), transparent);
+}
+.cmp-scroll::after {
+  right: 1px;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.45), transparent);
+}
+.cmp-scroll.fade-start::before,
+.cmp-scroll.fade-end::after {
+  opacity: 1;
+}
+.cmp-scroll .cmp-table-wrap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* 분석 근거의 출처 항목: 작성기관·자료명·자료 기준·파일 저장일·이용 조건을 줄마다 구분 */
+.evidence-source-items {
+  display: grid;
+  gap: 3px;
+  margin: 2px 0 4px;
+  font-size: var(--t-sm);
+  line-height: 1.55;
+}
+.evidence-source-items > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 8px;
+}
+.evidence-source-items dt {
+  color: var(--muted);
+}
+.evidence-source-items dd {
+  margin: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.evidence-license dd {
+  font-weight: 500;
+}
+.evidence-license.is-confirmed dd {
+  color: var(--good);
+}
+.evidence-license.is-pending dd {
+  color: var(--warn);
+}
+/* 보고서 PNG 갤러리: 등록 PNG(01–03)의 기준월·지역 체계 표시 */
+.thumb .thumb-basis {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--warn);
+}
+.png-basis th[scope='row'] {
+  position: static;
+  background: none;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.png-basis td {
+  color: var(--ink);
+  white-space: normal;
+}
+/* Overview 자료 해석 기준: 데이터 출처 표 (세 블록 아래 전체 폭) */
+.notes-sources {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.notes-sources-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.notes-sources-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--point);
+}
+.notes-sources-table th,
+.notes-sources-table td {
+  white-space: normal;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.notes-sources-table th[scope='row'] {
+  position: static;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.notes-sources-table td {
+  color: var(--ink-2);
+  min-width: 120px;
+}
+.notes-sources-table a {
+  color: var(--ink);
+}
+.license-tag {
+  display: inline-block;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+.license-tag.is-confirmed {
+  color: var(--good);
+}
+.license-tag.is-pending {
+  color: var(--warn);
+}
+.notes-sources .notes-text {
+  margin: 0;
+}
+.notes-sources-date {
+  white-space: nowrap;
+}
+/* 좁은 화면: 출처 표를 자료별 카드로 쌓아 가로 스크롤 없이 읽기 */
+@media (max-width: 560px) {
+  .notes-sources .table-wrap {
+    border: 0;
+    overflow: visible;
+  }
+  .notes-sources-table thead {
+    display: none;
+  }
+  .notes-sources-table,
+  .notes-sources-table tbody,
+  .notes-sources-table tr,
+  .notes-sources-table th,
+  .notes-sources-table td {
+    display: block;
+    width: 100%;
+  }
+  .notes-sources-table tr {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .notes-sources-table th,
+  .notes-sources-table td {
+    padding: 3px 0;
+    border: 0;
+    min-width: 0;
+  }
+  .notes-sources-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+}
+
+/* ================= 전국 충전 인프라 구성 격차 (RegionalDisparity) ================= */
+.disparity-card .card-body { min-width: 0; justify-content: flex-start; gap: 16px; }
+.disparity-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+.disparity-control { min-width: 220px; margin: 0; }
+.disparity-basis { flex: 1 1 320px; margin: 0; max-width: 72ch; line-height: 1.6; }
+.disparity-export-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.disparity-export-status { flex-basis: 100%; margin: -4px 0 0; line-height: 1.45; }
+.disparity-card .notice { margin: 0; }
+/* 요약 통계: 핵심 값 1개 + 보조 값 2개 */
+.disparity-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--line);
+}
+.disparity-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  min-width: 0;
+}
+.disparity-stat dt { font-size: var(--t-xs); color: var(--muted); }
+.disparity-stat dd { margin: 0; font-size: var(--t-lg); font-weight: 600; color: var(--ink); }
+.disparity-stat.is-key dd { font-size: var(--t-xl); font-weight: 700; color: var(--accent); }
+/* 선택 지역 요약 */
+.disparity-region-summary {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(163, 163, 163, 0.28);
+  border-radius: 12px;
+  background: var(--point-soft);
+}
+.disparity-region-summary.is-empty { border-style: dashed; border-color: var(--line-strong); background: transparent; }
+.disparity-region-summary.is-empty p { margin: 0; }
+.disparity-region-summary-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.disparity-region-summary-head h3 { margin: 0; font-size: var(--t-md); font-weight: 600; }
+.disparity-region-summary-head h3 strong { color: var(--point); font-weight: 600; }
+.disparity-region-summary-head .btn { margin-left: auto; }
+.disparity-region-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.disparity-region-metrics > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  min-width: 0;
+}
+.disparity-region-metrics dt { font-size: var(--t-xs); color: var(--muted); }
+.disparity-region-metrics dd { margin: 0; display: grid; gap: 2px; }
+.disparity-region-value { font-size: var(--t-lg); font-weight: 600; color: var(--ink); }
+/* 막대 + 히트맵 */
+.disparity-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr); gap: 20px; align-items: start; }
+.disparity-main, .disparity-side { min-width: 0; }
+.disparity-panel-head { min-height: 52px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.disparity-panel-head h3 { margin: 0; font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
+.disparity-panel-head p { margin: 0; }
+.disparity-bar-head, .disparity-bar-row { display: grid; grid-template-columns: 88px minmax(80px, 1fr) 96px 44px 104px; gap: 10px; align-items: center; }
+.disparity-bar-head { height: 34px; padding: 0 6px; color: var(--muted); font-size: var(--t-xs); font-weight: 600; border-bottom: 1px solid var(--line); }
+.disparity-bars { min-width: 0; display: grid; grid-auto-rows: 40px; }
+.disparity-bar-row { min-width: 0; height: 40px; padding: 0 6px; border-radius: 8px; }
+.disparity-bar-row:hover { background: rgba(255, 255, 255, 0.03); }
+.disparity-bar-row.is-selected { background: var(--accent-soft); }
+.disparity-region { border: 0; padding: 6px 4px; border-radius: 6px; color: var(--ink-2); background: transparent; text-align: left; cursor: pointer; font-size: var(--t-sm); line-height: 1.35; white-space: nowrap; }
+.disparity-region:hover { color: var(--point); }
+.disparity-bar-row.is-selected .disparity-region { color: var(--accent); }
+.disparity-bar-row.is-selected .disparity-region { font-weight: 600; }
+.disparity-track { position: relative; height: 14px; border: 0; padding: 0; background: var(--panel-3); border-radius: 3px; cursor: pointer; overflow: visible; }
+.disparity-track > span { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--point); }
+.disparity-national-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--compare); box-shadow: 0 0 0 1px var(--bg); }
+.disparity-value, .disparity-rank, .disparity-diff { font: 600 var(--t-xs)/1.4 var(--font-num); font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
+.disparity-value { color: var(--ink); }
+.disparity-rank { color: var(--muted); }
+.disparity-diff { color: var(--ink-2); }
+.disparity-diff.is-up { color: var(--compare); }
+.disparity-diff.is-down { color: var(--point); }
+.disparity-legend { display: flex; gap: 7px; align-items: center; color: var(--muted); font-size: var(--t-xs); }
+.disparity-legend i { width: 12px; height: 12px; background: var(--point); border-radius: 2px; }
+.disparity-legend i.national-key { width: 2px; height: 14px; margin-left: 8px; background: var(--compare); }
+.disparity-heat { min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.disparity-heat-head, .disparity-heat-row { display: grid; grid-template-columns: minmax(72px, 0.8fr) minmax(84px, 1fr) minmax(96px, 1fr); gap: 8px; align-items: center; padding: 0 10px; }
+.disparity-heat-head { height: 34px; color: var(--muted); background: var(--panel-2); font-size: var(--t-xs); font-weight: 600; }
+.disparity-heat-head span { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.disparity-heat-row { width: 100%; height: 40px; border: 0; border-bottom: 1px solid var(--line); color: var(--ink-2); background: transparent; text-align: left; font: 600 var(--t-xs)/1.4 var(--font-num); font-variant-numeric: tabular-nums; cursor: pointer; }
+.disparity-heat-row:last-child { border-bottom: 0; }
+.disparity-heat-row span:first-child { font-family: var(--font-ui); font-size: var(--t-sm); font-weight: 500; }
+.disparity-heat-row span { padding: 3px 6px; border-radius: 4px; }
+.disparity-heat-row:hover, .disparity-heat-row[aria-pressed="true"] { outline: 1px solid var(--point); outline-offset: -1px; }
+.disparity-heat-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 0; }
+/* 순위표 */
+.disparity-table-title { margin: 4px 0 0; font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
+.disparity-table-wrap { max-width: 100%; overflow-x: auto; }
+.disparity-table { min-width: 620px; }
+.disparity-table .btn-sm { height: 28px; }
+.disparity-table .btn[aria-pressed="true"] { color: var(--point); border-color: rgba(163, 163, 163, 0.5); }
+.disparity-foot { margin: 0; max-width: 100ch; line-height: 1.6; }
+@media (max-width: 1280px) {
+  .disparity-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .disparity-region-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .disparity-summary { grid-template-columns: minmax(0, 1fr); }
+  .disparity-region-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .disparity-control { width: 100%; min-width: 0; }
+  .disparity-export-actions { width: 100%; }
+  .disparity-export-actions .btn { flex: 1 1 120px; }
+  .disparity-bar-head { display: none; }
+  .disparity-panel-head { min-height: 0; margin-bottom: 8px; }
+  .disparity-bars { grid-auto-rows: minmax(52px, auto); }
+  .disparity-bar-row { grid-template-columns: 70px minmax(24px, 1fr) 76px 34px; gap: 6px; height: auto; min-height: 52px; padding: 4px; }
+  .disparity-diff { grid-column: 3 / 5; font-size: var(--t-xs); }
+  .disparity-region { padding-inline: 2px; }
+  .disparity-region-metrics { grid-template-columns: minmax(0, 1fr); }
+  .disparity-region-summary-head .btn { margin-left: 0; }
+}
+/* 격차 카드 안의 덩어리 사이 간격 (QueryState 내부라 card-body gap이 닿지 않음) */
+.disparity-summary,
+.disparity-region-summary,
+.disparity-layout { margin-top: 16px; }
+.disparity-table-title { margin-top: 24px; margin-bottom: 10px; }
+.disparity-foot { margin-top: 12px; }
+/* 그래프 설명 패널: 한눈에 보기(데이터 출처·기준일·계산 기준) */
+.evidence-glance {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--line);
+}
+.evidence-glance > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel-2);
+}
+.evidence-glance dt {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.evidence-glance dd {
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.evidence-findings {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.evidence-findings b {
+  color: var(--ink);
+}
+.evidence-text code {
+  font-family: var(--font-num);
+  font-size: 0.8125rem;
+  color: var(--compare);
+}
+/* 격차: 선택 지역 분석 문장 · 히트맵 색 범례 · 설명 패널 계산식 */
+.disparity-region-metrics dd { gap: 4px; }
+.disparity-region-metrics .disparity-region-value { font-size: var(--t-xl); line-height: 1.2; letter-spacing: -0.01em; }
+.disparity-region-rank { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--t-xs); line-height: 1.5; color: var(--muted); }
+.disparity-region-rank > span { white-space: nowrap; }
+.disparity-region-rank .num { color: var(--ink-2); font-weight: 600; }
+.disparity-region-headline { margin: 4px 0 0; font-size: var(--t-sm); font-weight: 600; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.disparity-region-more { margin-top: 2px; }
+.disparity-region-more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; color: var(--point); font-size: var(--t-xs); cursor: pointer; list-style: none; }
+.disparity-region-more summary::-webkit-details-marker { display: none; }
+.disparity-region-more summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.disparity-region-more[open] summary::before { transform: rotate(45deg); }
+.disparity-region-more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.disparity-region-more[open] summary { margin-bottom: 4px; }
+.disparity-region-note { margin: 0; font-size: var(--t-sm); line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; word-break: keep-all; }
+@media (max-width: 768px) {
+  .disparity-region-metrics > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .disparity-region-metrics > div:last-child:nth-child(odd) { grid-column: auto; }
+}
+.disparity-region-caveat { margin: 0; line-height: 1.6; }
+.disparity-heat-legend { display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.disparity-heat-legend ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.disparity-heat-legend li { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: var(--t-xs); line-height: 1.4; }
+.disparity-heat-legend i { flex: none; height: 12px; border-radius: 3px; }
+.disparity-heat-legend .heat-ramp { width: 64px; }
+.disparity-heat-legend .heat-swatch { width: 12px; margin-inline: 26px; }
+.disparity-heat-legend .heat-swatch.is-none { border: 1px dashed var(--line-strong); }
+/* 전국보다 낮음: 같은 색 강도 규칙 위에 어두운 빗금을 겹쳐 명도만으로 구분하지 않게 함 */
+.disparity-heat-row [data-heat='down'] {
+  background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.32) 0 2px, transparent 2px 6px) !important;
+}
+.disparity-heat-legend .heat-ramp.is-down { position: relative; }
+.disparity-heat-legend .heat-ramp.is-down::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.32) 0 2px, transparent 2px 6px);
+}
+.disparity-heat-legend p { margin: 0; line-height: 1.6; }
+.evidence-method { display: grid; gap: 10px; margin-bottom: 8px; }
+.evidence-method-list, .evidence-tech-list { display: grid; gap: 8px; margin: 0; }
+.evidence-method-list > div, .evidence-tech-list > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+.evidence-method-list dt, .evidence-tech-list dt { color: var(--ink); font-weight: 600; }
+.evidence-method-list dd, .evidence-tech-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.evidence-tech summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: var(--t-xs); cursor: pointer; list-style: none; }
+.evidence-tech summary::-webkit-details-marker { display: none; }
+.evidence-tech summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.evidence-tech[open] summary::before { transform: rotate(45deg); }
+.evidence-tech summary:hover { color: var(--ink-2); }
+.evidence-tech summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.evidence-tech-list { padding-top: 6px; font-size: var(--t-xs); line-height: 1.6; }
+.evidence-tech-list dd { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.evidence-tech-list code { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .evidence-method-list > div, .evidence-tech-list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+/* ===== 격차 섹션 가독성 마무리 (이 섹션 선택자만, 색·막대 비율·기능은 그대로) ===== */
+/* 선택 지역 요약 카드: 같은 여백, 같은 높이(모두 접혀 있을 때), 같은 정보 순서. '상세 분석 보기'는 카드 아래쪽에 정렬 */
+.disparity-region-metrics { gap: 12px; }
+.disparity-region-metrics:not(:has(details[open])) { grid-auto-rows: 1fr; }
+.disparity-region-metrics > div { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.disparity-region-metrics dt { font-size: var(--t-xs); line-height: 1.4; color: var(--muted); }
+.disparity-region-metrics dd { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.disparity-region-metrics .disparity-region-value { font-size: var(--t-xl); line-height: 1.2; }
+.disparity-region-rank { font-size: var(--t-xs); line-height: 1.55; gap: 2px 12px; }
+.disparity-region-headline { margin: 2px 0 0; font-size: var(--t-sm); line-height: 1.65; }
+.disparity-region-more { margin-top: auto; padding-top: 4px; }
+.disparity-region-more summary {
+  min-height: 32px;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 163, 163, 0.45);
+  text-underline-offset: 4px;
+}
+.disparity-region-more summary:hover { color: var(--ink); text-decoration-color: currentColor; }
+.disparity-region-more[open] summary { margin-bottom: 6px; }
+.disparity-region-note { font-size: var(--t-sm); line-height: 1.7; }
+/* 막대그래프·히트맵: 행 44px·수치 14px로 맞추고, 두 표의 행 위치를 일치(히트맵 바깥 테두리 1px만큼 머리글 보정) */
+.disparity-panel-head { min-height: 52px; }
+.disparity-bar-head { height: 39px; font-size: var(--t-xs); }
+.disparity-heat-head { height: 38px; font-size: var(--t-xs); }
+.disparity-bars { grid-auto-rows: 44px; }
+.disparity-bar-row { height: 44px; grid-template-columns: 92px minmax(80px, 1fr) 104px 48px 112px; }
+.disparity-region { font-size: var(--t-sm); }
+.disparity-value, .disparity-rank, .disparity-diff { font-size: var(--t-sm); }
+.disparity-heat-row { height: 44px; font-size: var(--t-sm); }
+.disparity-heat-row span { padding: 4px 8px; }
+@media (max-width: 560px) {
+  .disparity-bars { grid-auto-rows: minmax(56px, auto); }
+  .disparity-bar-row { grid-template-columns: 64px minmax(24px, 1fr) 88px 40px; height: auto; min-height: 56px; gap: 4px 8px; }
+  .disparity-diff { font-size: var(--t-xs); }
+  .disparity-heat-head, .disparity-heat-row { gap: 6px; padding: 0 8px; }
+}
+/* 분석 근거 패널 계산 방법: 항목명 열을 맞추고 본문과 같은 크기·줄 간격 */
+.evidence-method-list { gap: 10px; }
+.evidence-method-list > div, .evidence-tech-list > div { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: baseline; }
+.evidence-method-list dt, .evidence-method-list dd { font-size: 0.9375rem; line-height: 1.7; }
+.evidence-method-list dd { word-break: keep-all; }
+.evidence-method-list .num { white-space: normal; }
+.evidence-tech { margin-top: 2px; }
+.evidence-tech-list dt { font-size: var(--t-xs); }
+@media (max-width: 560px) {
+  .evidence-method-list > div, .evidence-tech-list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* 격차 섹션 상단 설명: 의미별 줄바꿈(항목명 | 설명), 읽기 편한 크기·줄 간격 */
+.disparity-basis { flex: 1 1 100%; max-width: 88ch; margin: 0; display: grid; gap: 4px; font-size: var(--t-sm); line-height: 1.6; color: var(--muted); }
+.disparity-basis > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+.disparity-basis dt { color: var(--ink-2); font-weight: 500; white-space: nowrap; }
+.disparity-basis dd { margin: 0; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+.disparity-export-status { margin: 0; font-size: var(--t-sm); line-height: 1.55; }
+/* 안내 문구는 화면 폭과 관계없이 항상 CSV·PDF 버튼 아래 한 줄 전체에 둡니다(줄 길이는 각 행에서 제한). */
+.disparity-toolbar > .disparity-basis { flex: 0 0 100%; max-width: none; }
+.disparity-toolbar > .disparity-basis > div { max-width: 88ch; }
+.disparity-hint { margin: 0; display: grid; gap: 2px; font-size: var(--t-sm); line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .disparity-basis > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .disparity-basis > div + div { margin-top: 4px; }
+}
+
+/* ================= 기존 분석 그래프 아카이브 (Overview 맨 아래, 기본 접힘) ================= */
+.chart-archive .archive-toggle > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  border-radius: 6px;
+}
+.chart-archive .archive-toggle > summary::-webkit-details-marker { display: none; }
+.chart-archive .archive-toggle > summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s var(--ease);
+}
+.chart-archive .archive-toggle[open] > summary::before { transform: rotate(45deg); }
+.chart-archive .archive-toggle > summary:hover { color: var(--ink); }
+.chart-archive .archive-toggle[open] > summary { margin-bottom: 14px; }
+/* 썸네일 아래 기준 표시: 기준일 · 지역 체계 · 삭제 기준 */
+.thumb .thumb-meta {
+  margin: 0;
+  padding: 6px 4px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.thumb .thumb-meta > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; }
+.thumb .thumb-meta dt { color: var(--muted); }
+.thumb .thumb-meta dd { margin: 0; min-width: 0; color: var(--ink-2); overflow-wrap: anywhere; word-break: keep-all; }
+/* Python 데이터 시각화 그래프 갤러리(Python Visualization 페이지). 그래프 안 글씨가 읽히도록 카드 폭을 우선합니다.
+ * 카드 영역 폭 기준: 1500px 이상 4열 · 880–1499px 3열(일반 데스크톱) · 400–879px 2열(태블릿) · 400px 미만 1열(모바일) */
+.python-charts .pyc-wrap { container-type: inline-size; }
+.python-charts .pyc-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 16px; }
+@container (min-width: 1500px) { .python-charts .pyc-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 400px) and (max-width: 879.98px) { .python-charts .pyc-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@container (max-width: 399.98px) { .python-charts .pyc-gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.python-charts .thumb { min-width: 0; height: 100%; padding: 10px 10px 12px; gap: 10px; }
+/* 그래프마다 가로세로 비율이 달라(1.28–1.67) 같은 3:2 틀 안에 원본 비율 그대로 맞춤: 잘림·왜곡 없음, 카드 높이는 통일 */
+.python-charts .thumb img { aspect-ratio: 3 / 2; height: auto; object-fit: contain; background: var(--panel); border-radius: 8px; }
+/* 원본(흰 배경) PNG: 비율이 3:2와 달라 남는 여백도 흰색으로 채워 원본 바탕과 이어지게 함 (이미지 자체는 그대로) */
+.python-charts-original .thumb img { background: #fff; }
+.python-charts .thumb > span { min-height: 2.9em; font-size: var(--t-sm); line-height: 1.45; overflow-wrap: anywhere; word-break: keep-all; }
+.python-charts .thumb-meta { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+.python-charts .thumb-meta > div { grid-template-columns: 62px minmax(0, 1fr); gap: 6px; }
+.python-charts .pyc-foot { margin: 14px 0 0; }
+
+/* Python 그래프 확대 보기: ① 그래프 ② 바로 아래 출처·기준 정보(간결) ③ 주요 분석 결과(먼저 읽힘) | 해석 주의(보조)
+ * 웹 그래프 상세 보기의 "Python 그래프 (고정)" 탭에서도 같은 구성을 씁니다. */
+.pyc-body { display: grid; gap: 12px; min-width: 0; }
+.pyc-notice { margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(212, 212, 212, 0.3); background: var(--warn-soft); font-size: var(--t-xs); line-height: 1.5; color: var(--ink-2); }
+.pyc-notice svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--warn); }
+.pyc-figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); display: flex; justify-content: center; }
+/* 그래프가 화면 대부분을 차지하되, 아래 기준 정보가 첫 화면에서 보이도록 높이 상한을 둠(원본 비율 유지) */
+.pyc-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(64vh, 680px); object-fit: contain; }
+.pyc-facts { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.pyc-facts > div { min-width: 0; }
+.pyc-facts > .is-source { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.pyc-facts dt { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pyc-facts dd { margin: 1px 0 0; font-size: var(--t-xs); line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.pyc-facts > .is-source dd { margin: 0; min-width: 0; flex: 1 1 260px; }
+.pyc-text { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 12px 22px; max-width: none; }
+.pyc-results, .pyc-notes { min-width: 0; }
+.pyc-text li, .pyc-text p { word-break: keep-all; overflow-wrap: anywhere; }
+/* 주요 분석 결과: 본문 색·한 단계 큰 제목과 밝은 표시로 먼저 읽히게 */
+.pyc-results { padding: 2px 0 0; }
+.pyc-results h4 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
+.pyc-results h4::before { content: ''; width: 3px; height: 14px; border-radius: 2px; background: var(--point); }
+.pyc-results ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--t-sm); line-height: 1.6; color: var(--ink); }
+/* 해석 주의·웹 그래프와의 관계·기준: 보조 정보로 한 칸에 작게 */
+.pyc-notes { padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 10px; background: var(--panel-2); font-size: var(--t-xs); }
+.pyc-notes h4 { margin: 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+.pyc-notes h4:first-child { color: var(--warn); }
+.pyc-notes h4 + p { margin-top: 2px; }
+.pyc-notes p { line-height: 1.55; color: var(--ink-2); }
+.pyc-notes p + h4 { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .pyc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pyc-text { grid-template-columns: minmax(0, 1fr); }
+  .pyc-figure img { max-height: none; width: 100%; }
+}
+@media (max-width: 340px) {
+  .pyc-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 설치 추이: 선택 구간에 부분 연도가 없을 때 KPI는 숫자 대신 짧은 안내 */
+.stat-value.is-excluded {
+  font-family: var(--font-ui);
+  font-stretch: normal;
+  font-size: var(--t-md);
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+/* Overview: Python 데이터 시각화 페이지 바로가기 */
+.pyc-shortcut-link { width: fit-content; max-width: 100%; color: var(--ink); text-decoration: none; }
+.pyc-shortcut-link:hover { color: var(--ink); }
+
+/* ================= Overview 주요 분석 발견 (전시용 요약, /api/regional-disparity 전국 기준) ================= */
+.kf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 -4px; }
+.kf-title { margin: 0; font-size: var(--t-lg); font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.kf-basis { margin: 0; font-size: var(--t-xs); color: var(--muted); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.kf-body { display: grid; gap: 14px; min-width: 0; }
+.kf-figures { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.kf-figures > div { display: grid; gap: 4px; min-width: 0; }
+.kf-k { font-size: var(--t-xs); color: var(--muted); }
+.kf-v { font-family: var(--font-num); font-size: 1.625rem; font-weight: 700; line-height: 1.1; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kf-v.is-max { color: var(--accent); }
+.kf-v.is-min { color: var(--muted); }
+.kf-v-sm { font-size: var(--t-md); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.kf-chart { width: 100%; min-width: 0; overflow: hidden; }
+.kf-strip, .kf-scatter { display: block; }
+.kf-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.kf-card .card-body { justify-content: flex-start; }
+.kf-svg-note { font-size: 13px; fill: var(--muted); font-family: var(--font-num); }
+.kf-svg-label { font-size: 13px; font-weight: 600; font-family: var(--font-ui); }
+.kf-text { margin: 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.kf-caution { color: var(--muted); }
+.kf-note { margin: 0; font-size: var(--t-xs); line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.kf-link { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.kf-link:hover, .kf-link:focus-visible { color: var(--ink); text-decoration: underline; }
+/* 보조 카드: 숫자 · 분포 · 설명을 한 줄로 (좁은 화면은 세로) */
+.kf-aux-body { display: grid; grid-template-columns: minmax(0, auto) minmax(200px, 1fr) minmax(0, 1.1fr); align-items: center; gap: 10px 26px; }
+.kf-aux .kf-v { font-size: var(--t-lg); }
+@media (max-width: 1100px) {
+  .kf-aux-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 문장 단위 줄바꿈: 문구는 그대로 두고 문장마다 새 줄에서 시작 (자료 해석 기준·지역 체계·격차 분석 설명) */
+.line-block { display: block; }
+.line-block + .line-block { margin-top: 2px; }
+/* 주요 분석 발견 첫 카드: 분포 그래프와 설명 문구 묶음 사이 간격 (두 문구 간격 10px 유지) */
+.kf-text-group { display: grid; gap: 10px; margin-top: 22px; }
+@media (max-width: 960px) {
+  .kf-text-group { margin-top: 8px; }
+}
+/* 해석 문단: 문장이 여러 줄로 감길 때도 다음 문장이 새 문장임을 알아볼 수 있게 문장 사이 간격을 조금 넓힘 */
+.insight-interp .sentence-line + .sentence-line { margin-top: 6px; }
+
+
+/* ================= v3.2: 시각적 위계 (명도 단계 · KPI · 분석 박스 · 구조) =================
+ * 색은 무채색 + 포인트 #C7D8CF 하나. 장식·글로우·그라데이션 없이 크기·굵기·여백·명도로만 위계를 만듭니다.
+ */
+.grid { gap: 24px; }
+@media (max-width: 960px) { .grid { gap: 16px; } }
+
+/* 차트 카드: 제목 크게, 제목 영역 아래 얇은 구분선 */
+.card-title { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; word-break: keep-all; }
+.card:has(> .card-head .chart-no) > .card-head {
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-no { color: var(--ink-2); background: rgba(255, 255, 255, 0.06); }
+
+/* 섹션 제목(주요 분석 발견) */
+.kf-head { margin: 14px 0 -6px; }
+.kf-title { font-size: 1.25rem; font-weight: 650; }
+
+/* KPI 타일: 라벨은 작은 캡션, 숫자가 가장 먼저 보이도록 */
+.kpi-card > .card-head { margin-bottom: 10px; }
+.kpi-card .card-title { font-size: var(--t-sm); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.kpi-card .kpi { gap: 12px; }
+.kpi-card .kpi-value {
+  font-size: 2.5rem;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+/* 4열(1281px 이상)에서는 카드 폭에 맞춰 숫자 크기를 줄여 단위가 줄바꿈되지 않게 함 */
+@media (min-width: 1281px) {
+  .kpi-card .kpi-value { font-size: clamp(2rem, 5.2vw - 36px, 2.5rem); }
+}
+.kpi-card .kpi-value small { font-size: var(--t-md); color: var(--muted); margin-left: 4px; }
+.kpi-card .kpi-meta { color: var(--muted); word-break: keep-all; }
+
+/* 주요 분석 결과: 회색 면 대신 얇은 세로선 + 캡션 제목, 수치 중심 */
+.insight-key {
+  padding: 2px 0 2px 16px;
+  border-radius: 0;
+  background: none;
+  border-left: 2px solid var(--line-strong);
+}
+.insight-key-head { margin-bottom: 6px; }
+.insight-key h3,
+.insight-interp h3 {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.insight-key ul { gap: 4px; color: var(--ink-2); font-size: var(--t-sm); line-height: 1.7; }
+.insight-key li { padding-left: 14px; }
+.insight-key li::before { top: 0.7em; width: 5px; height: 5px; background: var(--faint); }
+.insight-key b {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.insight-interp { padding-left: 18px; }
+.insight-interp p { margin-top: 2px; font-size: var(--t-sm); line-height: 1.75; color: var(--muted); }
+.insight-interp b { color: var(--ink-2); font-size: inherit; }
+
+/* v3.3 그래프 5: 이상치는 옅게 두고, 가리킨 점만 또렷하게 (툴팁 값은 그대로) */
+.bx-out-pt { transition: fill-opacity var(--hover) ease-out; }
+.bx-out-pt:hover { fill-opacity: 0.9; }
+
+/* v3.3 가독성: 화면에서 11px 이하로 보이던 보조 글씨를 12px 이상으로 */
+.scope { height: 24px; font-size: 0.75rem; }
+.badge { font-size: 0.75rem; }
+.nav-ko, .brand-sub { font-size: 0.75rem; }
+.thumb .thumb-meta { font-size: 12px; }
+
+/* v3.3 필터 변경 직후: 새 응답이 올 때까지 이전 값은 흐리게 표시해 최신 값으로 오인하지 않게 함(값·요청 로직은 그대로) */
+.card[aria-busy='true'] > .card-body { opacity: 0.5; transition: opacity 120ms ease-out; }
+.card > .card-body { transition: opacity 200ms ease-out; }
+/* 390px: 범위 칩(12px로 확대)과 보기 전환이 한 줄을 넘으면 줄바꿈 (가로 넘침 방지) */
+@media (max-width: 560px) {
+  .card-actions { flex: 0 1 auto; max-width: 100%; }
+}
+
+/* v3.4 두 지역 비교: 막대그래프와 지표 표 사이 여백, 표 행 간격 (이 섹션에만 적용) */
+.cmp-card .cmp-duo + .cmp-scroll { margin-top: 22px; }
+.cmp-card .cmp-table thead th { padding-top: 14px; padding-bottom: 14px; }
+.cmp-card .cmp-table tbody th,
+.cmp-card .cmp-table tbody td { padding-top: 12px; padding-bottom: 12px; }
+@media (max-width: 560px) {
+  .cmp-card .cmp-duo + .cmp-scroll { margin-top: 20px; }
+}
+
+/* ================= v3.5 타이포그래피 위계 =================
+ * 페이지 제목 26 > 카드·그래프 제목 18 > 주요 분석 결과 15 > 본문·표·필터·해석 14 > 축·그래프 라벨·표 헤더 13 > 출처·보조 12~13
+ * 보조 텍스트 색은 tokens.css --muted(#B0B0B0)로 한 단계 밝혀 대비를 높였습니다.
+ */
+.page-title { font-size: 1.625rem; }
+@media (max-width: 560px) { .page-title { font-size: 1.375rem; } }
+
+/* 표: 행 간격과 셀 패딩을 조금 넓힘 (글씨 크기는 헤더 13 / 본문 14 유지) */
+.table th, .table td { padding-left: 16px; padding-right: 16px; }
+.table td { height: 46px; padding-top: 11px; padding-bottom: 11px; }
+@media (max-width: 560px) { .table th, .table td { padding-left: 12px; padding-right: 12px; } }
+
+/* 주요 분석 결과: 문장 15px, 핵심 수치는 17px 굵게·숫자 글꼴로 문장과 구분 / 해석 14px */
+.insight-key ul { font-size: 0.9375rem; line-height: 1.75; }
+.insight-key b { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.insight-interp p { font-size: var(--t-sm); color: var(--muted); }
+/* 두 지역 비교 표는 열 너비를 유지하도록 기존 좌우 패딩(14px / 모바일 10px) 그대로 */
+.cmp-card .cmp-table th, .cmp-card .cmp-table td { padding-left: 14px; padding-right: 14px; }
+@media (max-width: 560px) { .cmp-card .cmp-table th, .cmp-card .cmp-table td { padding-left: 10px; padding-right: 10px; } }
+
+/* v3.6 도넛: 범례 색 표시 확대, 가리킨 항목 강조(작은 조각도 범례로 쉽게 찾기) */
+.donut-legend .swatch { width: 14px; height: 14px; border-radius: 4px; }
+.donut-legend li { padding: 3px 6px; margin: -3px -6px; }
+.donut-legend li.is-active { background: rgba(255, 255, 255, 0.06); }
+.donut-dim .recharts-pie-sector path { opacity: 0.35; }
+.donut-dim .recharts-pie-sector.is-active path,
+.donut-dim .recharts-active-shape path { opacity: 1; }
+
+/* v3.7 지도 상세 패널 막대 목록(유형/출력 구성): 이름 | 수량 | 비율 열 정렬, 막대 두께·행 간격 확대 */
+.geo-bars { gap: 13px; }
+.geo-bar-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3.6em;
+  align-items: baseline;
+  column-gap: 12px;
+  margin-bottom: 6px;
+}
+.geo-bar-label .geo-bar-count { text-align: right; }
+.geo-bar-label .geo-bar-share { text-align: right; color: var(--muted); }
+.geo-bar-track { height: 8px; border-radius: 4px; }
+.geo-bar-track i { border-radius: 4px; }
+.geo-bar-label .geo-bar-name { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
+
+/* ================= v3.8 주요 분석 결과·해석 타이포그래피 (그래프 1~10 공통, Insight 컴포넌트) =================
+ * 제목 16px/600 · 본문 15px/1.7 · 강조 수치 16px/700 · 그래프 설명 보기 14px
+ * 본문 색은 한 단계 밝게(주요 결과 #E2E2E2 > 해석 #D0D0D0), 제목↔본문 11px, 주요 결과↔해석 24px
+ */
+.insight, .insight.stack { gap: 24px; }
+.insight .insight-key h3,
+.insight .insight-interp h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.insight .insight-key-head { margin-bottom: 11px; }
+.insight .insight-interp h3 { margin-bottom: 11px; }
+.insight .insight-key ul {
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #e2e2e2;
+}
+.insight .insight-key li::before { top: 0.68em; }
+.insight .insight-interp p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #d0d0d0;
+}
+.insight .insight-interp .sentence-line + .sentence-line { margin-top: 8px; }
+.insight .insight-key b,
+.insight .insight-interp b {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.insight .evidence-btn { font-size: 0.875rem; }
+.insight .evidence-btn-detail { font-size: 0.8125rem; }
+@media (max-width: 560px) {
+  .insight, .insight.stack { gap: 20px; }
+}
+
+/* ================= v4.0 카카오맵 (Regional Explorer 지도) ================= */
+.geo-map .geo-kakao {
+  position: absolute;
+  inset: 0;
+  background: #e9ecef; /* 타일이 오기 전 잠깐 보이는 바탕 (카카오 원본 지도 톤) */
+  font-family: var(--font-ui);
+}
+/* 카카오 지도 그림(타일)에는 CSS 필터를 적용하지 않습니다(바다·도로·공원·행정구역 색 그대로).
+   '어둡게'를 고르면 지도 위에 반투명 막만 얹어 밝기를 낮춥니다(색상 구분은 유지, 클릭은 통과). */
+.geo-map .geo-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(14, 18, 16, 0.5);
+  pointer-events: none;
+}
+.geo-map .geo-kakao.is-pointer,
+.geo-map .geo-kakao.is-pointer * {
+  cursor: pointer !important;
+}
+.geo-map .cg-mark-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+/* 확대·축소·전국 보기 */
+.geo-zoom {
+  position: absolute;
+  z-index: 500;
+  right: 12px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(34, 34, 34, 0.94);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.geo-zoom button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 500 18px/1 var(--font-num);
+  cursor: pointer;
+}
+.geo-zoom button:last-child {
+  border-bottom: 0;
+}
+.geo-zoom button:hover:not(:disabled) {
+  background: var(--panel-3);
+}
+.geo-zoom button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.geo-zoom button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+/* 충전소 정보창 */
+.geo-infowin {
+  position: absolute;
+  z-index: 550;
+  width: 280px;
+  max-width: calc(100% - 24px);
+  padding: 12px 14px 11px;
+  border-radius: 12px;
+  background: rgba(34, 34, 34, 0.97);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.85);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  line-height: 1.55;
+}
+.geo-infowin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.geo-infowin-name {
+  font-size: var(--t-sm);
+  font-weight: 650;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.geo-infowin-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -3px -5px 0 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.geo-infowin-close:hover {
+  background: var(--panel-3);
+  color: var(--ink);
+}
+.geo-infowin-addr {
+  margin-top: 3px;
+  color: var(--ink-2);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.geo-infowin-stats {
+  margin: 10px 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.geo-infowin-stats div {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.geo-infowin-stats dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.geo-infowin-stats dd {
+  margin: 2px 0 0;
+  font-size: var(--t-sm);
+  font-weight: 650;
+  color: var(--accent);
+}
+.geo-infowin-stats div + div dd {
+  color: var(--ink);
+}
+.geo-infowin-foot {
+  font-size: 12px;
+}
+/* 좌표 품질 안내(의심 좌표 충전소에만 렌더링). 경고색·상자 없이 보조 글씨 한 줄. */
+.geo-coord-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.geo-coord-note::before {
+  content: 'ⓘ ';
+}
+/* SDK 불러오는 중 / 실패 안내 */
+.geo-map-state {
+  position: absolute;
+  z-index: 600;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  background: #171717;
+}
+.geo-map-state.is-error p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+.geo-map-state-title {
+  color: var(--ink);
+  font-size: var(--t-md);
+  font-weight: 650;
+}
+.geo-map-state .btn {
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .geo-zoom {
+    bottom: 24px;
+  }
+  .geo-infowin {
+    width: 248px;
+  }
+  /* 범례를 펼쳐도 오른쪽 확대·축소 버튼(36px + 여백)을 덮지 않도록 폭만 줄입니다. 모양·색은 그대로. */
+  .geo-legend {
+    max-width: calc(100% - 80px);
+  }
+}
+
+/* ================= v4.1 표·분석 패널 가독성 =================
+ * 글씨 크기만 키우고 색·구성은 그대로. 크기는 tokens.css의 --t-table-* / --t-aux 한곳에서 정합니다.
+ * 표 헤더 14 · 항목 14 · 숫자·비율 15 · 보조 설명 13 · 카드 제목 18(기존 유지)
+ */
+/* 공통 표(.table: 충전소 목록·순위표·두 지역 비교·출처 표) */
+.table { font-size: var(--t-table-cell); line-height: 1.5; }
+.table th { height: 46px; font-size: var(--t-table-head); padding-top: 12px; padding-bottom: 12px; }
+.table td { height: 50px; padding-top: 12px; padding-bottom: 12px; }
+.table th, .table td { padding-left: 16px; padding-right: 16px; }
+.table td.n, .table td .num { font-size: var(--t-table-num); }
+.table .muted, .table small { font-size: var(--t-aux); }
+.table td.n.muted { font-size: var(--t-table-num); }
+/* 긴 항목명(행 제목)은 줄바꿈해 잘리지 않게 */
+.table tbody th[scope='row'] { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; font-size: var(--t-table-cell); }
+@media (max-width: 560px) { .table th, .table td { padding-left: 12px; padding-right: 12px; } }
+
+/* 두 지역 비교: A·B 값과 차이 열을 구분(차이 열은 왼쪽 구분선 + 옅은 바탕), 보조 수치 13px */
+.cmp-table th:last-child, .cmp-table td:last-child { border-left: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); }
+.cmp-table td:last-child { color: var(--ink-2); }
+.cmp-times { margin-top: 2px; font-size: var(--t-aux); font-weight: 400; color: var(--muted); white-space: normal; word-break: keep-all; }
+.cmp-tag-key, .cmp-mix-count { font-size: var(--t-aux); }
+.cmp-mix-count { margin-left: 8px; }
+@media (max-width: 560px) { .cmp-card .cmp-table th, .cmp-card .cmp-table td { padding-left: 10px; padding-right: 10px; } }
+
+/* 히트맵 표: 지역명·수치 14px, 칸 높이 확대 */
+.heatmap { font-size: var(--t-table-cell); }
+.heatmap th { font-size: var(--t-table-head); padding: 6px 8px; }
+.heatmap td { height: 36px; min-width: 68px; padding: 0 8px; }
+/* 히트맵 블록(지역명 열 + 출력 구간 6칸 + 범례)을 카드 안쪽 폭의 94%로 넓게 두고 가로 중앙에 둡니다.
+   지역명 열은 이름 폭만 차지하고(왼쪽 안쪽 여백 0 → 블록 좌우 끝이 대칭) 남는 폭은 6칸이 나눕니다.
+   좁은 화면(880px 미만)은 카드 폭 그대로 쓰고 기존 가로 스크롤을 유지합니다. */
+.heatmap-wrap { width: 94%; margin-inline: auto; }
+@media (max-width: 879.98px) { .heatmap-wrap { width: 100%; } }
+.heatmap th[scope='row'] { width: 1%; padding-left: 0; }
+
+/* 지도 분석 패널: 구획 제목 15 · 막대 이름·수량·비율 14 · 지역 수치(KPI) 22 */
+.geo-panel-section { padding: 16px 18px; }
+.geo-panel-section-head { margin-bottom: 12px; }
+.geo-panel-section-head h4 { font-size: 0.9375rem; }
+.geo-bars { gap: 14px; }
+.geo-bar-label { font-size: var(--t-table-cell); column-gap: 14px; margin-bottom: 7px; }
+.geo-bar-label .num { font-size: var(--t-table-cell); }
+.geo-bar-label .geo-bar-count { font-weight: 600; color: var(--ink); }
+.geo-bar-label .geo-bar-share { font-size: var(--t-aux); }
+.geo-bar-label .geo-bar-name { line-height: 1.4; }
+.geo-kpi { padding: 12px 12px 11px; }
+.geo-kpi-value { margin-top: 6px; font-size: 1.375rem; font-weight: 700; }
+.geo-kpi-value small { margin-left: 0; font-size: var(--t-aux); }
+.geo-station-meta div, .geo-station-meta dt { font-size: var(--t-table-cell); }
+
+/* 주요 분석 결과: 항목·문단 간격을 조금 더 확보 (글씨 15px·굵은 핵심 수치는 v3.8 그대로) */
+.insight .insight-key ul { gap: 10px; }
+.insight .insight-interp .sentence-line + .sentence-line { margin-top: 10px; }
+
+/* ================= v4.2 선택 지역 요약 카드: 간결한 기본 상태 + 펼친 카드만 높아짐 =================
+ * 카드: 지표명 → 값 → 전국 대비 차이 → 순위·전국 기준값 → 상세 분석 보기(기본 접힘)
+ * 행 높이를 맞추던 규칙(grid-auto-rows: 1fr, 아래쪽 정렬)을 풀어, 한 카드를 펼쳐도 같은 줄의 다른 카드는 그대로입니다.
+ */
+.disparity-region-metrics,
+.disparity-region-metrics:not(:has(details[open])) { grid-auto-rows: auto; align-items: start; }
+.disparity-region-metrics > div { gap: 4px; padding: 14px 16px 10px; }
+.disparity-region-metrics dd { flex: none; gap: 4px; }
+.disparity-region-metrics .disparity-region-value { margin: 2px 0 2px; }
+.disparity-region-diff { font-size: var(--t-sm); line-height: 1.5; color: var(--ink-2); }
+.disparity-region-diff b { display: block; font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
+.disparity-region-rank { font-size: var(--t-xs); line-height: 1.5; gap: 0 10px; }
+.disparity-region-headline { margin: 0; }
+.disparity-region-more { margin-top: 4px; padding-top: 0; }
+.disparity-region-more summary { min-height: 30px; }
+.disparity-region-more[open] { padding-top: 6px; border-top: 1px solid var(--line); }
+.disparity-region-note { font-size: var(--t-sm); line-height: 1.65; }
+
+/* ================= v4.3 도넛 그래프(그래프 6 충전기 유형별 구성) =================
+ * 조각 바깥 강조 링·확대 없음(다른 조각만 흐리게). 범례는 '색 | 항목명 | 수량 | 비율' 열을 모든 행이 공유(subgrid)해
+ * 수량·비율이 같은 왼쪽 시작점에 정렬되고, 범례 폭은 내용만큼이라 카드 오른쪽 끝으로 밀려나지 않습니다.
+ * 선택·호버 강조는 범례 배경 + 글씨 밝기·굵게(글자 폭이 변하지 않는 방식이라 열 정렬 유지).
+ */
+.donut-chart { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; }
+.donut-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 14px minmax(3em, max-content) max-content max-content;
+  column-gap: 12px;
+  row-gap: 10px;
+  font-size: var(--t-sm);
+}
+.donut-legend li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding: 4px 8px; margin: -4px -8px; }
+.donut-legend .swatch { align-self: center; }
+.donut-legend-name { min-width: 0; color: var(--ink-2); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.donut-legend-count, .donut-legend-share { text-align: left; white-space: nowrap; }
+.donut-legend li.is-active .donut-legend-name,
+.donut-legend li.is-active .donut-legend-count { color: var(--ink); text-shadow: 0 0 0.7px currentColor; }
+/* 마우스로 누를 때 생기는 도넛 포커스 테두리는 숨기고, 키보드 포커스 표시는 유지 */
+.donut-chart .recharts-pie:focus:not(:focus-visible),
+.donut-chart .recharts-sector:focus:not(:focus-visible),
+.donut-chart .recharts-surface:focus:not(:focus-visible) { outline: none; }
+.donut-chart .recharts-pie:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ================= v4.4 선택 지역 요약 카드: 같은 행 높이 통일 · 항목 위치 정렬 · '상세 분석 보기' 밑줄 제거 =================
+ * 카드마다 5줄(지표명 / 값 / 전국 대비 차이 / 순위 / 구분선+상세 분석 보기)을 부모 격자의 행에 맞춰(subgrid) 배치합니다.
+ * 같은 행의 카드는 각 줄 높이와 카드 전체 높이가 같고, 상세 분석을 펼치면 그 행의 마지막 줄이 가장 긴 설명에 맞춰 늘어납니다.
+ * 고정 높이는 쓰지 않으며, 한 열(모바일)일 때는 카드마다 내용 높이 그대로입니다.
+ */
+.disparity-region-metrics,
+.disparity-region-metrics:not(:has(details[open])) { grid-auto-rows: auto; align-items: stretch; row-gap: 12px; }
+.disparity-region-metrics > div {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 4px;
+  align-content: start;
+  padding: 14px 16px 12px;
+}
+.disparity-region-metrics > div > dd { display: contents; }
+.disparity-region-metrics .disparity-region-value { margin: 2px 0; }
+.disparity-region-more,
+.disparity-region-more[open] { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); min-width: 0; }
+.disparity-region-note { overflow-wrap: anywhere; }
+/* '상세 분석 보기': 밑줄 없이 글씨 색·호버 배경·화살표 방향으로 누를 수 있음을 표시 (이 카드의 summary에만 적용) */
+.disparity-region-more summary,
+.disparity-region-more summary:hover,
+.disparity-region-more summary:active,
+.disparity-region-more summary:focus,
+.disparity-region-more summary:focus-visible,
+.disparity-region-more[open] summary { text-decoration: none; }
+.disparity-region-more summary { margin: 0 -6px; padding: 2px 6px; border-radius: 6px; width: fit-content; transition: background var(--hover) ease-out, color var(--hover) ease-out; }
+.disparity-region-more summary:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.disparity-region-more[open] summary { margin-bottom: 6px; }
+
+/* ================= v4.5 왼쪽 시작선 맞춤 (지역 체계 상자 · 데이터 출처 자료명) ================= */
+/* 지역 체계: 지역명 칩의 안쪽 여백(7px)과 바탕을 없애 제목·'16개 시도'와 같은 시작선에 둠 (글씨 색은 그대로) */
+.region-codes .code { padding-left: 0; padding-right: 0; background: none; }
+/* 데이터 출처 자료명: 맨 앞 낫표(「)의 글리프 왼쪽 빈 폭(약 0.64em)만큼 당겨 헤더 '자료명'과 시작선을 맞춤 */
+.notes-sources-table .lead-bracket { margin-left: -0.64em; }
+/* 좁은 화면(카드형 출처 표): 뒤쪽 공통 표 규칙(고정 행 높이·좌우 여백)이 덮어써 글자가 겹치고 들여 써지던 것을 되돌림 */
+@media (max-width: 560px) {
+  .notes-sources-table th,
+  .notes-sources-table td { height: auto; padding: 3px 0; }
+}
+
+/* ================= v4.6 도넛 범례 배치(그래프 2·8) =================
+ * 도넛+범례 묶음을 카드 안에서 가운데에 두고(범례 폭은 내용만큼), 도넛↔범례 간격은 카드 폭에 비례(24~72px).
+ * 열 간격: 색↔항목명 10px · 항목명↔수량 28px · 수량↔비율 18px. 좁으면 범례가 도넛 아래로 내려가 가운데 정렬됩니다.
+ */
+.donut-chart { justify-content: center; column-gap: clamp(24px, 6%, 72px); row-gap: 20px; }
+.donut-legend { column-gap: 0; }
+.donut-legend-name { padding-left: 10px; }
+.donut-legend-count { padding-left: 28px; font-variant-numeric: tabular-nums; }
+.donut-legend-share { padding-left: 18px; font-variant-numeric: tabular-nums; }
+
+/* ================= v4.7 전체 가독성 + 도넛(그래프 2·6) 왼쪽 배치 =================
+ * 크기 기준(tokens.css): 본문 --t-sm 15 · 보조/범례/라벨 --t-xs 14 · 표 헤더 14 / 항목·숫자 15 · 카드·섹션 제목 --t-title 17.
+ * 핵심 KPI 숫자(--t-xl·--t-2xl 등)는 그대로. 크기만 바꾸고 카드 폭·차트 크기·배치 규칙은 그대로 둡니다.
+ */
+/* 도넛: v4.6의 가운데 정렬을 되돌려 도넛은 카드 왼쪽, 범례는 그 오른쪽(간격 카드 폭의 5%, 20~44px). 공간이 모자랄 때만 범례가 도넛 아래로(왼쪽 정렬) */
+.donut-chart { justify-content: flex-start; column-gap: clamp(20px, 5%, 44px); row-gap: 20px; }
+.donut-legend { row-gap: 12px; font-size: var(--t-sm); }
+.donut-legend-name { font-size: var(--t-sm); }
+.donut-legend-count { padding-left: 24px; font-size: var(--t-table-num); font-weight: 600; color: var(--ink); }
+.donut-legend-share { padding-left: 16px; font-size: var(--t-xs); }
+
+/* 제목 */
+.card-title { font-size: var(--t-title); }
+.disparity-panel-head h3,
+.disparity-table-title,
+.notes-sources-title { font-size: var(--t-title); }
+
+/* 작은 칩·배지·보조 글씨(12px 이하이던 것) → 13~14px */
+.scope { font-size: 0.8125rem; }
+.badge { font-size: 0.8125rem; }
+.brand-sub, .nav-ko { font-size: 0.8125rem; }
+.timeline-tick, .insight-meta code, .spec, .evidence-no, .side-panel .modal-eyebrow { font-size: 0.8125rem; }
+.thumb .thumb-meta, .thumb .thumb-basis, .pyc-facts dt, .pyc-notes h4 { font-size: var(--t-aux); }
+.cmp-mix-title .muted, .cmp-scroll-hint { font-size: var(--t-aux); }
+.geo-infowin-stats dt, .geo-infowin-foot, .geo-coord-note { font-size: 0.8125rem; }
+
+/* 선택 지역 요약: 전국 대비 차이 16px (핵심 값 24px은 그대로) */
+.disparity-region-diff b { font-size: 1rem; }
+.disparity-region-caveat { font-size: var(--t-xs); }
